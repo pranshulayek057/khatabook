@@ -1,84 +1,129 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KhataBook Pro</title><meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KhataBook"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KhataBook Pro</title><meta name="theme-color" content="#4338ca"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KhataBook"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">
 <style>
-:root{--bg:#f4f6f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0;--g:#059669;--r:#e11d48;--p:#0f766e}
-[data-th=dark]{--bg:#0b1120;--c:#141d33;--t:#e5e7eb;--m:#94a3b8;--b:#26324f;--g:#34d399;--r:#fb7185;--p:#14b8a6}
+:root{--bg:#f3f5fa;--c:#fff;--t:#0f172a;--m:#5b6b82;--b:#e2e8f0;--g:#047857;--r:#e11d48;--p:#4338ca;--pb:#4f46e5;--gs:#dcfce7;--rs:#ffe4e6}
+[data-th=dark]{--bg:#0b1020;--c:#141b30;--t:#e5e7eb;--m:#9aa6bd;--b:#27314f;--g:#34d399;--r:#fb7185;--p:#a5b4fc;--pb:#6366f1;--gs:#0f3a2c;--rs:#44202b}
+[data-th=oled]{--bg:#000;--c:#0b0b0c;--t:#f1f5f9;--m:#a3a3a3;--b:#262626;--g:#34d399;--r:#fb7185;--p:#a5b4fc;--pb:#6366f1;--gs:#06281d;--rs:#3a121b}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{overflow-x:hidden}
-body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);font-variant-numeric:tabular-nums;padding-bottom:84px}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);font-variant-numeric:tabular-nums;padding-bottom:84px}
+button{touch-action:manipulation;font-family:inherit}
 header{position:sticky;top:0;z-index:10;background:var(--c);border-bottom:1px solid var(--b);padding-top:env(safe-area-inset-top)}
-.in{max-width:900px;margin:auto;padding:8px 12px;display:flex;gap:6px;align-items:center}
+.in{max-width:1240px;margin:auto;padding:8px 12px;display:flex;gap:6px;align-items:center}
 .lg{white-space:nowrap;flex:none;font-size:16px;color:var(--p)}.sp{flex:1}
-.pill{font-size:11px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-radius:99px;background:#d1fae5;color:#065f46;font-weight:600}.pill.a{background:#dbeafe;color:#1e40af}.pill.x{background:#fee2e2;color:#991b1b}
-main{max-width:900px;margin:auto;padding:12px}
-.qt{font-style:italic;color:var(--m);font-size:13px;padding:8px 12px;border-left:3px solid var(--p);background:var(--c);border-radius:8px;margin-bottom:12px;cursor:pointer}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.kc{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;cursor:pointer}.kc small{display:block;color:var(--m);font-size:12px}.kc b{font-size:17px}.kc.al{border-color:var(--r)}
+.pill{font-size:11px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-radius:99px;background:#e2e8f0;color:#334155;font-weight:600}.pill.a{background:#d1fae5;color:#065f46}
+main{max-width:1240px;margin:auto;padding:12px}
+.hero{border-radius:20px;padding:16px;color:#fff;margin-bottom:12px;background:radial-gradient(120% 140% at 0 0,#4f46e5 0,transparent 55%),radial-gradient(100% 120% at 100% 100%,#0f766e 0,transparent 60%),#1e1b4b;box-shadow:0 8px 24px #1e1b4b44}
+.hp{display:inline-block;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;backdrop-filter:blur(8px)}.hp.up{background:#10b98133;color:#a7f3d0}.hp.dn{background:#fb718533;color:#fecdd3}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.hg>div{background:#ffffff1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff30;border-radius:14px;padding:10px 12px}.hg small{display:block;opacity:.9;font-size:12px}.hg b{font-size:19px}#hget{color:#6ee7b7}#hgive{color:#fda4af}
+.qt{font-style:italic;color:var(--m);font-size:13px;padding:8px 12px;border-left:3px solid var(--pb);background:var(--c);border-radius:8px;margin-bottom:12px;cursor:pointer}
 .gc{color:var(--g)}.rc{color:var(--r)}
-.bt{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--p);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
-.bt.o{background:transparent;color:var(--t);border:1px solid var(--b)}.bt.r{background:var(--r)}.bt.g{background:var(--g)}.bt.sm{padding:0 6px;min-width:40px}.bc .bt{font-size:13px;padding:0 10px}
-input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--b);border-radius:10px;background:var(--c);color:var(--t);font:inherit;font-size:16px}
+.bt{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--pb);color:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.bt.o{background:transparent;color:var(--t);border:1px solid var(--b)}.bt.r{background:#e11d48}.bt.g{background:#047857}.bt.sm{padding:0 10px;min-width:44px}.bt:disabled{opacity:.5}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--b);border-radius:12px;background:var(--c);color:var(--t);font:inherit;font-size:16px}
 label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px}
 .tb{display:flex;gap:8px;margin-bottom:10px}.tb .bt{flex:none}
-.row{display:flex;align-items:center;gap:12px;background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:56px}
-.row i{width:40px;height:40px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;align-items:center}.ch{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:13px}.ch.on{background:var(--pb);color:#fff;border-color:var(--pb)}.so{flex:none;width:auto;min-height:44px;font-size:13px;border-radius:99px}
+.row{display:flex;align-items:center;gap:12px;background:var(--c);border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:60px}.row.sel{border-color:var(--pb)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none;margin:3px}
 .gr{flex:1;overflow:hidden}.gr small{display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt{text-align:right}.rt small{display:block;color:var(--m);font-size:11px}
-.bd{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;color:#fff;margin-left:4px}.od{background:var(--r)}.dd{background:#d97706}
+.bd{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;color:#fff;margin-left:4px}.od{background:#e11d48}.dd{background:#b45309}
 .em{text-align:center;padding:40px 12px;color:var(--m)}.em div{font-size:44px}.em .bt{margin-top:14px}
-.chip{display:inline-block;background:var(--c);border:1px solid var(--r);color:var(--r);border-radius:99px;padding:4px 12px;margin-bottom:8px;cursor:pointer;font-size:13px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px;margin-bottom:12px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:56px;border:0;background:none;color:var(--m);font:600 12px system-ui;cursor:pointer}nav button span{display:block;font-size:18px}nav .on{color:var(--p)}
-@media(min-width:768px){nav{left:50%;right:auto;width:420px;transform:translateX(-50%);bottom:12px;border:1px solid var(--b);border-radius:14px}}
+nav button{flex:1;min-height:56px;border:0;background:none;color:var(--m);font-weight:600;font-size:12px;cursor:pointer}nav button span{display:block;font-size:18px}nav .on{color:var(--p)}
+.fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:15;height:50px;border-radius:25px;padding:0 20px;box-shadow:0 4px 14px #0004}
 #dt,#md,#lk{display:none;position:fixed;inset:0}
 #dt{z-index:30;background:var(--bg);overflow:hidden}
 .dn{max-width:760px;margin:auto;height:100%;display:flex;flex-direction:column}
 .dh{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--c);border-bottom:1px solid var(--b)}
 .bc{padding:12px;background:var(--c);border-bottom:1px solid var(--b)}.bc small{display:block;color:var(--m)}.bc>b{font-size:22px}
-.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ac .bt{flex:1 1 auto;white-space:nowrap}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ac .bt{flex:1 1 auto}.bc .bt{font-size:13px;padding:0 10px}
 .th{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bb{max-width:84%;background:var(--c);border:1px solid var(--b);border-radius:12px;padding:8px 12px}.bb.g{align-self:flex-end;border-color:var(--g)}.bb.r{align-self:flex-start;border-color:var(--r)}.bb small{display:block;color:var(--m);font-size:11px}.bb .x{background:none;border:0;color:var(--m);cursor:pointer;min-width:44px;min-height:32px}
+.bb{max-width:84%;border-radius:14px;padding:8px 12px;color:var(--t)}.bb.r{align-self:flex-end;background:var(--rs)}.bb.g{align-self:flex-start;background:var(--gs)}.bb small{display:block;color:var(--m);font-size:11px}.bb .x{background:none;border:0;color:var(--m);cursor:pointer;min-width:44px;min-height:36px}
 .df{display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--c);border-top:1px solid var(--b)}.df .bt{flex:1}
 #md{z-index:50;background:#0008;align-items:flex-end;justify-content:center}
-.sh{background:var(--c);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));animation:up .2s}
+.sh{background:var(--c);width:100%;max-width:480px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:6px 16px calc(16px + env(safe-area-inset-bottom));animation:up .2s}
+.hdl{height:24px;display:flex;justify-content:center;align-items:center}.hdl::after{content:"";width:40px;height:5px;border-radius:3px;background:var(--b)}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
-@media(min-width:600px){#md{align-items:center}.sh{border-radius:16px}}
+@media(min-width:600px){#md{align-items:center}.sh{border-radius:20px}.hdl{display:none}.sh{padding-top:16px}}
 canvas{display:block;margin:8px auto;max-width:100%;border:1px solid var(--b);border-radius:8px}
 textarea{margin-top:8px}.pv{color:var(--m);font-size:13px;margin-top:4px}
+.ops{display:flex;gap:6px;margin-top:6px}.ops button{flex:1;min-height:44px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font-size:18px}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--b);background:var(--c);color:var(--t);font-weight:600}.seg .on{background:var(--pb);color:#fff;border-color:var(--pb)}
+.sec{border-top:1px solid var(--b);padding-top:10px;margin-top:14px}.sec>b{display:block;margin-bottom:4px}
+.sw{display:flex;justify-content:space-between;align-items:center;margin:10px 0;color:var(--t);font-size:14px}
+.sw input{appearance:none;-webkit-appearance:none;width:52px;height:30px;min-height:30px;padding:0;border-radius:15px;background:var(--b);position:relative;cursor:pointer;border:0;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:#047857}.sw input:checked::after{left:25px}
 #lk{z-index:100;background:var(--bg);align-items:center;justify-content:center}.lc{text-align:center}.dots{font-size:28px;margin:16px;letter-spacing:6px}.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}.pad button{height:64px;border-radius:50%;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:22px}
-#ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .2s;z-index:200;pointer-events:none}
+#ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .2s;z-index:200;pointer-events:none;max-width:90%;text-align:center}
+.gt{position:fixed;left:12px;right:12px;bottom:calc(134px + env(safe-area-inset-bottom));max-width:420px;margin:auto;z-index:160;padding:12px 14px;border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff40;color:#fff;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between;animation:up .25s}
+.gt.got{background:#047857e6}.gt.gave{background:#b45309e6}.gt button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 12px;background:#ffffff33;color:#fff;font-weight:700}
+.cf{position:fixed;top:55%;left:50%;width:8px;height:12px;z-index:170;pointer-events:none;animation:cf 1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#ub{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));max-width:560px;margin:auto;z-index:150;background:var(--pb);color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 14px #0004;font-size:13px}#ub .bt{background:#fff;color:#312e81;min-height:44px}#ub .bt.o{background:transparent;color:#fff;border:1px solid #fff8}
 .dy{margin-bottom:14px}.dyh{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:6px 2px}
-@media(max-width:480px){.hd,.pro,.md{display:none}}@media(max-width:400px){.rs{display:none}}
-button{touch-action:manipulation}
-.fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:15;height:50px;border-radius:25px;padding:0 20px;box-shadow:0 4px 14px #0004}
-@media(min-width:768px){.fab{right:24px;bottom:24px}}
+@media(max-width:480px){.pro{display:none}}
+@media(max-width:400px){.rs{display:none}}
 @media(max-width:600px){.tb .addb{display:none}}
-.ops{display:flex;gap:6px;margin-top:6px}.ops button{flex:1;min-height:40px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font-size:18px}
-#ub{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:150;background:var(--p);color:#fff;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 14px #0004}#ub .bt{background:#fff;color:var(--p);min-height:36px}
+@media(min-width:901px){
+ main[data-v=p]{display:grid;grid-template-columns:360px 1fr;gap:0 16px;align-items:start}
+ main[data-v=p] .hero,main[data-v=p] .qt{grid-column:1/-1}
+ main[data-v=p] #dt{display:block!important;position:sticky;top:64px;right:auto;bottom:auto;left:auto;height:calc(100vh - 300px);min-height:420px;border:1px solid var(--b);border-radius:16px;z-index:1}
+ main:not([data-v=p]) #dt{display:none!important}
+ main[data-v=p] #lst{max-height:calc(100vh - 330px);overflow-y:auto}
+ .fab,.bk{display:none!important}
+ .gt{bottom:auto;top:76px;left:auto;right:24px;margin:0;width:380px}
+ .dn{max-width:none}
+ nav{top:6px;bottom:auto;left:50%;right:auto;width:380px;transform:translateX(-50%);background:transparent;border:0;padding:0;z-index:12}
+ nav button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}nav button span{display:inline}
+}
 #stmt{display:none}
 @media print{body>*:not(#stmt){display:none!important}body{background:#fff;padding:0}#stmt{display:block;color:#000;background:#fff;font-family:system-ui,sans-serif}#stmt table{width:100%;border-collapse:collapse;margin:12px 0}#stmt td,#stmt th{border:1px solid #888;padding:6px;font-size:12px;text-align:left}#stmt .n{text-align:right}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"></head><body>
-<header><div class="in"><b class="lg"><span class="rs">₹ </span>KhataBook<span class="pro"> Pro</span></b><span id="pill" class="pill"></span><span class="sp"></span><button class="bt sm" onclick="dl('KhataBook-Pro-Offline.html',SRC,'text/html')">⬇ <span class="hd">Save Offline App (.html)</span></button><button id="ib" class="bt sm" style="display:none" onclick="inst()">📲 Install</button><button class="bt o sm" onclick="tth()" title="Light / Dark">🌓</button><button class="bt o sm" onclick="sett()" title="Settings">⚙</button></div></header>
-<main><div id="qt" class="qt" onclick="nq()"></div><div id="kpi" class="kpi"></div><div id="main"></div></main>
-<nav id="nv"></nav><div id="dt"></div><div id="md" onclick="if(event.target==this)X()"></div><div id="lk"></div><div id="stmt"></div><div id="ts"></div>
+<header><div class="in"><b class="lg"><span class="rs">₹ </span>KhataBook<span class="pro"> Pro</span></b><span id="pill" class="pill"></span><span class="sp"></span><button id="tb" class="bt o sm" onclick="tth()" title="Theme">☀️</button><button class="bt o sm" onclick="sett()" title="Settings">⚙</button></div></header>
+<main id="app" data-v="p"><div class="hero"><span class="hp up" id="hnet">+₹0.00 ahead</span><div class="hg"><div><small>You Will Get</small><b id="hget">₹0.00</b></div><div><small>You Will Give</small><b id="hgive">₹0.00</b></div></div></div><div id="qt" class="qt" onclick="nq()"></div><div id="main"></div><div id="dt"></div></main>
+<nav id="nv"></nav><div id="md" onclick="if(event.target==this)X()"></div><div id="lk"></div><div id="stmt"></div><div id="ts"></div>
 <input type="file" id="fi" accept=".json,application/json" hidden onchange="imp(this)">
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<link rel="manifest"[^>]*>/g,'');
+const APP_VERSION='2.0.0',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
+/* ================= FIREBASE_CONFIG (cloud sync, optional) =================
+ Setup (free Spark plan):
+ 1) console.firebase.google.com > Add project > Build > Authentication > Sign-in method > enable Google.
+ 2) Authentication > Settings > Authorized domains > add: pranshulayek057.github.io
+ 3) Build > Firestore Database > Create database (production mode).
+ 4) Project settings > Your apps > Web (</>) > copy the config values below.
+ 5) Firestore > Rules > paste exactly and Publish:
+      rules_version = '2';
+      service cloud.firestore { match /databases/{database}/documents {
+        match /users/{userId}/{document=**} { allow read, write: if request.auth != null && request.auth.uid == userId; }
+      } }
+ Leave the placeholders and the app simply runs in 100% local offline mode. */
+const FIREBASE_CONFIG={apiKey:'YOUR_API_KEY',authDomain:'YOUR_PROJECT_ID.firebaseapp.com',projectId:'YOUR_PROJECT_ID',storageBucket:'YOUR_PROJECT_ID.appspot.com',messagingSenderId:'YOUR_SENDER_ID',appId:'YOUR_APP_ID'};
+const cfgOK=()=>!/^YOUR_/.test(FIREBASE_CONFIG.apiKey)&&!/^YOUR_/.test(FIREBASE_CONFIG.projectId);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2});
 const R2=v=>Math.round(v*100)/100,inr=v=>F.format(R2(v)),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fd=d=>String(d||'').split('-').reverse().join('/');
-let D={pr:{name:'',phone:'',upi:'',addr:'',pin:'',th:'light'},P:[],T:[]},view='c',open=null,q='',ov=false,fb={from:'',to:'',y:'',k:''},cb,qi=0;
+const fd=d=>String(d||'').split('-').reverse().join('/'),wide=()=>matchMedia('(min-width:901px)').matches;
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const blank=()=>({pr:{name:'',phone:'',upi:'',addr:'',pin:'',snd:0},P:[],T:[],X:[]});
+let D=blank(),ns='guest',view='p',open=null,q='',fl='all',so='rec',ty='c',cb,gmig,ready=false,FB=null,updHtml=null,TH=lsg('kb_theme')||'light',qi=0,fb={from:'',to:'',y:'',k:''};
+const cloud={user:null,unsubs:[],sent:new Set()};
 const QS=['Track every rupee; what is measured gets managed.','Cash is king, but credit discipline keeps the crown.','Collect early, pay on time, and sleep well.','Small leaks sink great ships: record the small entries too.','Profit is an opinion, cash is a fact.','Never lend more than you can afford to wait for.','Consistent daily entries beat heroic monthly cleanups.'];
-/* storage */
+/* ---- per-user storage (namespaced by Google uid; "guest" when signed out) ---- */
+const lk=n=>n=='guest'?'KhataBookProDB':'kb_data_'+n,ik=n=>n=='guest'?'db':'kb_data_'+n;
 const idb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('KhataBookProDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
-async function load(){let a=null,b=null;try{const db=await idb();a=await new Promise(ok=>{const g=db.transaction('kv').objectStore('kv').get('db');g.onsuccess=()=>ok(g.result);g.onerror=()=>ok(null)})}catch(e){}
-try{b=JSON.parse(localStorage.getItem('KhataBookProDB'))}catch(e){}
-const d=[a,b].filter(x=>x&&Array.isArray(x.P)&&Array.isArray(x.T)).sort((x,y)=>(y.u||0)-(x.u||0))[0];if(d)D=Object.assign(D,d)}
-let ready=false;
-function save(){if(!ready)return;D.u=Date.now();try{localStorage.setItem('KhataBookProDB',JSON.stringify(D))}catch(e){}
-idb().then(db=>db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(JSON.stringify(D)),'db')).catch(()=>{})}
+async function loadRaw(n){let a=null,b=null;try{const db=await idb();a=await new Promise(ok=>{const g=db.transaction('kv').objectStore('kv').get(ik(n));g.onsuccess=()=>ok(g.result);g.onerror=()=>ok(null)})}catch(e){}
+try{b=JSON.parse(lsg(lk(n)))}catch(e){}
+return [a,b].filter(x=>x&&Array.isArray(x.P)&&Array.isArray(x.T)).sort((x,y)=>(y.u||0)-(x.u||0))[0]||null}
+async function load(n){const d=await loadRaw(n);D=blank();if(d){D=Object.assign(blank(),d);D.pr=Object.assign(blank().pr,d.pr);D.X=d.X||[]}}
+function save(){if(!ready)return;D.u=Date.now();const n=ns,s=JSON.stringify(D);lss(lk(n),s);
+idb().then(db=>db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(s),ik(n))).catch(()=>{});push()}
+function wipeGuest(){lss('KhataBookProDB',null);idb().then(db=>db.transaction('kv','readwrite').objectStore('kv').delete('db')).catch(()=>{})}
 const ref=()=>{save();render();if(open)det()};
 /* safe maths parser (no eval) */
 function calc(s){s=String(s).replace(/[₹,\s]/g,'').replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/');let i=0;const pk=()=>s[i];
@@ -118,95 +163,179 @@ for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++)if(g[y][x]==g[y][x+1]&&g[y][x]==g[y+
 if(p<bp){bp=p;best=g}}
 return best}
 function drawQR(cv,txt){const g=qr(txt),n=g.length,s=Math.max(3,Math.floor(240/(n+8))),z=(n+8)*s;cv.width=cv.height=z;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,z,z);c.fillStyle='#000';g.forEach((r,y)=>r.forEach((v,x)=>v&&c.fillRect((x+4)*s,(y+4)*s,s,s)))}
-/* ledger helpers */
+
+/* ---- ledger helpers ---- */
 const bal=p=>R2(D.T.filter(t=>t.p==p).reduce((a,t)=>a+(t.k=='r'?t.a:-t.a),0));
+const net=p=>p.y=='c'?bal(p.id):-bal(p.id);
 const sorted=a=>[...a].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.t||0)-(y.t||0));
-const cl=(y,b)=>b==0?'':((y=='c')==(b>0)?'gc':'rc'),lbl=(y,b)=>b==0?'Settled':b>0?(y=='c'?'You will get':'You will give'):'Advance';
+const act=p=>Math.max(p.c||0,...D.T.filter(t=>t.p==p.id).map(t=>t.t||0));
+const touch=id=>{const p=D.P.find(x=>x.id==id);if(p)p.u=Date.now()};
+const dd=d=>Math.round((new Date(today()+'T00:00:00')-new Date(d+'T00:00:00'))/864e5);
 function due(p){if(bal(p.id)<=0)return 0;const ds=D.T.filter(t=>t.p==p.id&&t.k=='r'&&t.due).map(t=>t.due).sort();return !ds.length?0:ds[0]<today()?2:ds[0]==today()?1:0}
-/* ui helpers */
-const M=h=>{$('#md').innerHTML='<div class="sh">'+h+'</div>';$('#md').style.display='flex'},X=()=>{$('#md').style.display='none';$('#md').innerHTML=''};
+const valid=d=>d&&Array.isArray(d.P)&&Array.isArray(d.T)&&d.P.every(p=>p&&p.id&&p.name&&(p.y=='c'||p.y=='s'))&&d.T.every(t=>t&&t.id&&t.p&&(t.k=='r'||t.k=='g')&&typeof t.a=='number'&&t.d);
+function mergeIn(d){let np=0,nt=0;const ip=new Set(D.P.map(p=>p.id)),it=new Set(D.T.map(t=>t.id)),hit=new Set();
+(d.P||[]).forEach(p=>{if(!ip.has(p.id)){const{s,...o}=p;D.P.push({...o,u:Date.now(),s:0});np++}});
+(d.T||[]).forEach(t=>{if(!it.has(t.id)&&D.P.some(p=>p.id==t.p)){D.T.push(t);nt++;hit.add(t.p)}});
+hit.forEach(touch);if(d.pr)['name','phone','upi','addr'].forEach(k=>{if(!D.pr[k]&&d.pr[k])D.pr[k]=d.pr[k]});if(d.pr&&d.pr.snd&&!D.pr.snd)D.pr.snd=1;return[np,nt]}
+const exp=()=>({v:APP_VERSION,t:Date.now(),pr:{...D.pr,pin:'',s:undefined},P:D.P.map(({s,...p})=>p),T:D.T});
+/* ---- ui helpers ---- */
+const M=h=>{$('#md').innerHTML='<div class="sh"><div class="hdl"></div>'+h+'</div>';$('#md').style.display='flex'},X=()=>{$('#md').style.display='none';$('#md').innerHTML=''};
 const ask=(m,f)=>{cb=f;M(`<h3>Confirm</h3><p style="margin:10px 0">${esc(m)}</p><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt r" onclick="X();cb()">Delete</button></div>`)};
-function toast(m){const t=$('#ts');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2200)}
+function toast(m){const t=$('#ts');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2400)}
 function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
 const nq=()=>{qi=(qi+1)%QS.length;$('#qt').textContent='“'+QS[qi]+'”'};
-const tth=()=>{D.pr.th=D.pr.th=='dark'?'light':'dark';ref()};
-const setV=v=>{view=v;ov=false;render()};
-function ovf(){ov=!ov;if(ov&&!D.P.some(p=>p.y==view&&due(p)))view=D.P.some(p=>p.y=='c'&&due(p))?'c':'s';render()}
-function st(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone,e=$('#pill');
-let t,c='pill';if(sa)[t,c]=['App Mode','pill a'];else if(location.protocol=='file:')t='100% Offline Mode';else if(navigator.onLine)t='Online';else[t,c]=['Offline','pill x'];e.innerHTML=t.replace(" Mode",'<span class="md"> Mode</span>');e.className=c}
-/* render */
-function render(){document.documentElement.dataset.th=D.pr.th||'light';
-const C=D.P.filter(p=>p.y=='c'),S=D.P.filter(p=>p.y=='s'),get=R2(C.reduce((a,p)=>a+bal(p.id),0)),give=R2(S.reduce((a,p)=>a+bal(p.id),0)),od=D.P.filter(p=>due(p)).length;
-$('#kpi').innerHTML=`<div class="kc" onclick="setV('c')"><small>You Will Get</small><b class="gc">${inr(get)}</b></div><div class="kc" onclick="setV('s')"><small>You Will Give</small><b class="rc">${inr(give)}</b></div><div class="kc"><small>Net Balance</small><b class="${get-give<0?'rc':'gc'}">${inr(get-give)}</b></div><div class="kc ${od?'al':''}" onclick="ovf()"><small>Overdue / Due Today</small><b>${od}</b></div>`;
-$('#nv').innerHTML=[['c','👥','Customers'],['s','🏭','Suppliers'],['d','📒','Daybook']].map(([k,i,l])=>`<button class="${view==k?'on':''}" onclick="setV('${k}')"><span>${i}</span>${l}</button>`).join('');
-const m=$('#main');if(view=='d')m.innerHTML=daybook();
-else{const w=view=='c'?'Customer':'Supplier';m.innerHTML=`<div class="tb"><input id="sq" placeholder="Search ${w.toLowerCase()}s…" value="${esc(q)}" oninput="q=this.value;lst()"><button class="bt addb" onclick="pForm('${view}')">+ Add ${w}</button></div>${ov?'<div class="chip" onclick="ovf()">Overdue only ✕</div>':''}<div id="lst"></div><button class="bt fab" onclick="pForm('${view}')">+ Add ${w}</button>`;lst()}}
-const act=p=>Math.max(p.c||0,...D.T.filter(t=>t.p==p.id).map(t=>t.t||0));
-function lst(){const y=view,w=y=='c'?'Customer':'Supplier',all=D.P.filter(p=>p.y==y),a=all.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())&&(!ov||due(p))).sort((x,y)=>act(y)-act(x));
-$('#lst').innerHTML=!all.length?`<div class="em"><div>${y=='c'?'👥':'🏭'}</div><p>No ${w.toLowerCase()}s yet.<br>Add one to start your Khata.</p><button class="bt" onclick="pForm('${y}')">+ Add First ${w}</button></div>`:a.length?a.map(p=>{const b=bal(p.id),du=due(p);return `<div class="row" onclick="openP('${p.id}')"><i>${esc((p.name[0]||'?').toUpperCase())}</i><div class="gr"><b>${esc(p.name)}</b><small>${esc(p.phone)}${du?`<em class="bd ${du==2?'od':'dd'}">${du==2?'Overdue':'Due Today'}</em>`:''}</small></div><div class="rt"><b class="${cl(y,b)}">${inr(Math.abs(b))}</b><small>${lbl(y,b)}</small></div></div>`}).join(''):'<div class="em"><p>No matches.</p></div>'}
+function tth(){const o=['light','dark','oled'];TH=o[(o.indexOf(TH)+1)%3];lss('kb_theme',TH);render()}
+const setV=v=>{view=v;render()};
+let ty0=0;document.addEventListener('touchstart',e=>{if(e.target.classList&&e.target.classList.contains('hdl'))ty0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(ty0&&e.changedTouches[0].clientY-ty0>60)X();ty0=0},{passive:true});
+function roll(el,to){const from=parseFloat(el.dataset.v||0);el.dataset.v=to;if(from==to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=inr(to);return}
+const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/450)),e=1-Math.pow(1-k,3);el.textContent=inr(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function setPill(){const e=$('#pill'),em=cloud.user?cloud.user.email:lsg('kb_email');let t,c='pill';
+if(ns!='guest'){t=(navigator.onLine?'☁ Cloud Synced: ':'☁ Cloud (offline): ')+(em||'account');c='pill a'}else t='Local Offline';e.textContent=t;e.className=c;e.title=t}
+/* ---- sound + feedback ---- */
+let AC;function snd(k){if(!D.pr.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();const t0=AC.currentTime,g2=k=='got',N=g2?[[523.25,0],[659.25,.045],[783.99,.09],[1046.5,.135]]:[[329.63,0],[261.63,.11]];
+N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=g2?'sine':'triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.0001,t0+d);g.gain.linearRampToValueAtTime(.2,t0+d+.01);g.gain.exponentialRampToValueAtTime(.001,t0+d+(g2?.18:.22));o.start(t0+d);o.stop(t0+d+.25)})}catch(e){}}
+const QG=['Cash in! {a} received, your business just got stronger.','{a} collected. Every payment is trust turning into cash.','Well done! {a} is now in your hands.','{a} received. Keep the cycle moving.','Ka-ching! {a} closed out.','Another payment, {a} closer to your goals.','{a} in. Healthy cash flow is a healthy business.','Great follow-up! {a} came home.','{a} recovered. Consistency pays.','Money received: {a}. Reinvest wisely!','Smooth collection of {a}. Customers value you.','{a} added to your wallet.','Payment of {a} logged. Ledger stays clean.','{a} collected without a chase. Brilliant!','You got {a}. Small wins build big businesses.','{a} received, a promise kept.','Nice! {a} just landed.','{a} settled. On to the next one!'];
+const QR_=['{a} given on credit. Set a due date to get it back on time.','Credit of {a} noted. Trust, but track.','{a} out the door. Remember to follow up.','Recorded {a}. A written promise beats memory.','{a} lent. Gentle reminders keep relations warm.','Logged {a}. Pick a due date to stay on top.','{a} on credit. Today’s sale, tomorrow’s collection.','Entry saved: {a}. Keep the next reminder ready.','{a} given. Great businesses track every rupee.','Noted {a}. Clear terms make easy recoveries.','{a} recorded. Don’t let it slip, set the date.','Credit {a} logged. Your Khata is up to date.','{a} added to dues. Plan the follow-up.','Saved {a}. Clean books, calm mind.','{a} out. Aim to collect before it is due.','Written down: {a}. A reminder is one tap away.','{a} on the books. Stay in touch.','Credit of {a} saved. Review dues weekly.'];
+const bags={got:[],gave:[]},lastQ={};
+function quote(k,a){const A=k=='got'?QG:QR_;if(!bags[k].length){bags[k]=A.map((_,i)=>i).sort(()=>Math.random()-.5);if(bags[k].length>1&&bags[k][bags[k].length-1]===lastQ[k])bags[k].unshift(bags[k].pop())}const i=bags[k].pop();lastQ[k]=i;return A[i].replace('{a}',a)}
+function fx(k,a,pid,id){snd(k);document.querySelectorAll('.gt').forEach(x=>x.remove());const t=document.createElement('div');t.className='gt '+k;t.innerHTML=`<div>${esc(quote(k,inr(a)))}</div>${k=='gave'?`<button onclick="this.parentNode.remove();dueFix('${pid}','${id}')">Set Due Date</button>`:''}`;document.body.appendChild(t);setTimeout(()=>t.remove(),k=='gave'?5500:3500);
+if(k=='got'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<18;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`background:hsl(${Math.random()*360} 80% 55%);--x:${(Math.random()-.5)*260}px;--y:${-60-Math.random()*160}px;--r:${Math.random()*540}deg`;document.body.appendChild(c);setTimeout(()=>c.remove(),1100)}}
+function dueFix(pid,id){txForm(pid,'r',id);setTimeout(()=>{const f=$('#fu');f&&f.focus()},60)}
+/* ---- render ---- */
+const av=(p,n)=>{const h=[...p.name].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7),rg=n>0?'var(--g)':n<0?'var(--r)':'var(--m)';return `<i class="av" style="background:hsl(${h} 70% 88%);color:hsl(${h} 45% 25%);box-shadow:0 0 0 2px var(--c),0 0 0 4.5px ${rg}">${esc((p.name[0]||'?').toUpperCase())}</i>`};
+function render(){document.documentElement.dataset.th=TH;$('#tb').textContent={light:'☀️',dark:'🌙',oled:'⚫'}[TH];$('#app').dataset.v=view;
+const get=R2(D.P.reduce((a,p)=>a+Math.max(net(p),0),0)),give=R2(D.P.reduce((a,p)=>a+Math.max(-net(p),0),0)),nt=R2(get-give);
+roll($('#hget'),get);roll($('#hgive'),give);const hn=$('#hnet');hn.className='hp '+(nt>=0?'up':'dn');hn.textContent=nt>=0?`+${inr(nt)} ahead`:`-${inr(-nt)} to pay`;
+$('#nv').innerHTML=[['p','👥','Parties'],['d','📒','Daybook'],['i','📊','Insights']].map(([k,i,l])=>`<button class="${view==k?'on':''}" onclick="setV('${k}')"><span>${i}</span>${l}</button>`).join('');
+const m=$('#main');
+if(view=='d')m.innerHTML=daybook();else if(view=='i')m.innerHTML=insights();
+else{m.innerHTML=`<div class="tb"><input id="sq" placeholder="Search parties…" value="${esc(q)}" oninput="q=this.value;lst()"><button class="bt addb" onclick="pForm()">+ Add Party</button></div><div class="chips">${[['all','All'],['get',"You'll Get"],['give',"You'll Give"],['over','Overdue'],['set','Settled']].map(([k,l])=>`<button class="ch ${fl==k?'on':''}" onclick="fl='${k}';render()">${l}</button>`).join('')}<select class="so" onchange="so=this.value;lst()"><option value="rec" ${so=='rec'?'selected':''}>Recent</option><option value="ov" ${so=='ov'?'selected':''}>Overdue first</option><option value="amt" ${so=='amt'?'selected':''}>Highest amount</option></select></div><div id="lst"></div><button class="bt fab" onclick="pForm()">+ Add Party</button>`;lst()}
+if(!open)det()}
+function lst(){const a=D.P.filter(p=>{const n=net(p);return p.name.toLowerCase().includes(q.toLowerCase())&&(fl=='all'||(fl=='get'&&n>0)||(fl=='give'&&n<0)||(fl=='over'&&due(p))||(fl=='set'&&n==0))});
+a.sort(so=='ov'?(x,y)=>due(y)-due(x)||act(y)-act(x):so=='amt'?(x,y)=>Math.abs(net(y))-Math.abs(net(x)):(x,y)=>act(y)-act(x));
+$('#lst').innerHTML=!D.P.length?`<div class="em"><div>👥</div><p>No parties yet.<br>Start your Khata in seconds.</p><button class="bt" onclick="pForm('','c')">+ Add First Customer</button> <button class="bt o" onclick="pForm('','s')">+ Add First Supplier</button></div>`:a.length?a.map(p=>{const n=net(p),du=due(p);return `<div class="row ${open==p.id?'sel':''}" onclick="openP('${p.id}')">${av(p,n)}<div class="gr"><b>${esc(p.name)}</b><small>${p.y=='s'?'Supplier · ':''}${esc(p.phone)}${du?`<em class="bd ${du==2?'od':'dd'}">${du==2?'Overdue':'Due Today'}</em>`:''}</small></div><div class="rt"><b class="${n>0?'gc':n<0?'rc':''}">${inr(Math.abs(n))}</b><small>${n>0?'You will get':n<0?'You will give':'Settled'}</small></div></div>`}).join(''):'<div class="em"><p>No matches.</p></div>'}
 function daybook(){const P=id=>D.P.find(p=>p.id==id)||{};
 const a=sorted(D.T).reverse().filter(t=>(!fb.from||t.d>=fb.from)&&(!fb.to||t.d<=fb.to)&&(!fb.y||P(t.p).y==fb.y)&&(!fb.k||t.k==fb.k)),days={};a.forEach(t=>(days[t.d]=days[t.d]||[]).push(t));
 const sel=(id,o)=>`<select onchange="fb.${id}=this.value;render()">${o.map(([x,l])=>`<option value="${x}" ${fb[id]==x?'selected':''}>${l}</option>`).join('')}</select>`;
 return `<div class="tb" style="flex-wrap:wrap"><input type="date" style="flex:1" value="${fb.from}" onchange="fb.from=this.value;render()"><input type="date" style="flex:1" value="${fb.to}" onchange="fb.to=this.value;render()">${sel('y',[['','All parties'],['c','Customers'],['s','Suppliers']])}${sel('k',[['','All entries'],['r','Gave / Purchase'],['g','Got / Paid']])}</div>`+
 (Object.keys(days).length?Object.keys(days).map(d=>{const L=days[d],i=R2(L.filter(t=>t.k=='g'&&P(t.p).y=='c').reduce((s,t)=>s+t.a,0)),o=R2(L.filter(t=>t.k=='g'&&P(t.p).y=='s').reduce((s,t)=>s+t.a,0));
-return `<div class="dy"><div class="dyh"><b>${fd(d)}</b><span class="gc">In ${inr(i)}</span><span class="rc">Out ${inr(o)}</span><span>Net ${inr(i-o)}</span></div>${L.map(t=>{const p=P(t.p);return `<div class="row" onclick="openP('${t.p}')"><div class="gr"><b>${esc(p.name)}</b><small>${t.k=='r'?(p.y=='c'?'You Gave':'Purchase'):(p.y=='c'?'You Got':'Payment Made')} ${esc(t.note)}</small></div><b class="${t.k=='r'?'rc':'gc'}">${inr(t.a)}</b></div>`}).join('')}</div>`}).join(''):'<div class="em"><div>📒</div><p>No entries yet. Add a customer or supplier to begin.</p></div>')}
-/* party detail thread */
-function openP(id){open=id;det();render()}
-function det(){const p=D.P.find(x=>x.id==open),el=$('#dt');if(!p){open=null;el.style.display='none';return}
-let run=0;const ts=sorted(D.T.filter(t=>t.p==p.id)).map(t=>({...t,run:run=R2(run+(t.k=='r'?t.a:-t.a))})),b=bal(p.id),c=p.y=='c',lab={r:c?'You Gave':'Purchase / Bill',g:c?'You Got':'Payment Made'};
+return `<div class="dy"><div class="dyh"><b>${fd(d)}</b><span class="gc">In ${inr(i)}</span><span class="rc">Out ${inr(o)}</span><span>Net ${inr(i-o)}</span></div>${L.map(t=>{const p=P(t.p);return `<div class="row" onclick="openP('${t.p}')"><div class="gr"><b>${esc(p.name)}</b><small>${t.k=='r'?(p.y=='c'?'You Gave':'Purchase'):(p.y=='c'?'You Got':'Payment Made')} ${esc(t.note)}</small></div><b class="${t.k=='r'?'rc':'gc'}">${inr(t.a)}</b></div>`}).join('')}</div>`}).join(''):'<div class="em"><div>📒</div><p>No entries yet. Add a party to begin.</p></div>')}
+function insights(){const n=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);ms.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleString('en-IN',{month:'short'}),i:0,o:0})}
+D.T.forEach(t=>{if(t.k!='g')return;const m=ms.find(x=>x.k==String(t.d).slice(0,7)),y=(D.P.find(p=>p.id==t.p)||{}).y;if(m){if(y=='c')m.i=R2(m.i+t.a);else if(y=='s')m.o=R2(m.o+t.a)}});
+const mx=Math.max(1,...ms.map(m=>Math.max(m.i,m.o))),tot=ms.reduce((a,m)=>[a[0]+m.i,a[1]+m.o],[0,0]);
+const bars=ms.map((m,i)=>{const x=12+i*52,hi=110*m.i/mx,ho=110*m.o/mx;return `<rect x="${x}" y="${130-hi}" width="19" height="${hi}" rx="3" fill="var(--g)"/><rect x="${x+21}" y="${130-ho}" width="19" height="${ho}" rx="3" fill="var(--r)"/><text x="${x+20}" y="146" text-anchor="middle" font-size="11" fill="var(--m)">${m.l}</text>`}).join('');
+const top=D.P.map(p=>[p,net(p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+return `<div class="card"><b>Monthly cashflow · last 6 months</b><div class="pv">In = received from customers · Out = paid to suppliers</div><svg viewBox="0 0 330 152" width="100%" style="max-width:560px"><line x1="0" y1="130" x2="330" y2="130" stroke="var(--b)"/>${bars}</svg><div class="dyh"><span class="gc">In ${inr(tot[0])}</span><span class="rc">Out ${inr(tot[1])}</span><span>Net ${inr(tot[0]-tot[1])}</span></div></div><div class="card"><b>Who owes you the most</b>${top.length?top.map(([p,v])=>`<div class="row" style="margin-top:8px" onclick="openP('${p.id}')">${av(p,v)}<div class="gr"><b>${esc(p.name)}</b></div><b class="gc">${inr(v)}</b></div>`).join(''):'<div class="pv">Nobody owes you anything right now.</div>'}</div>`}
+/* ---- party detail (split pane on desktop, full screen on mobile) ---- */
+function openP(id){if(id&&wide()&&view!='p'){view='p';render()}open=id;det();if(view=='p'&&$('#lst'))lst()}
+function det(){const p=D.P.find(x=>x.id==open),el=$('#dt');
+if(!p){open=null;el.innerHTML=wide()?'<div class="em" style="padding-top:120px"><div>👈</div><p>Select a party to see its ledger</p></div>':'';el.style.display=wide()?'block':'none';return}
+let run=0;const ts=sorted(D.T.filter(t=>t.p==p.id)).map(t=>({...t,run:run=R2(run+(t.k=='r'?t.a:-t.a))})),b=bal(p.id),c=p.y=='c',n=net(p),lab={r:c?'You Gave':'Purchase / Bill',g:c?'You Got':'Payment Made'};
 el.style.display='block';
-el.innerHTML=`<div class="dn"><div class="dh"><button class="bt o sm" onclick="openP(null)">←</button><div class="gr"><b>${esc(p.name)}</b><small>${esc(p.phone)}</small></div><button class="bt o sm" onclick="pForm('${p.y}','${p.id}')">✎</button><button class="bt o sm" onclick="delP('${p.id}')">🗑</button></div>
-<div class="bc"><small>${lbl(p.y,b)}</small><b class="${cl(p.y,b)}">${inr(Math.abs(b))}</b><div class="ac">${c&&b>0?`<button class="bt sm" onclick="remind('${p.id}')">Remind / QR</button>`:''}<button class="bt o sm" onclick="stmt('${p.id}')">PDF Statement</button><button class="bt o sm" onclick="csv('${p.id}')">CSV</button></div></div>
-<div class="th" id="th">${ts.length?ts.map(t=>{const du=t.due&&t.k=='r'&&b>0?(t.due<today()?'<em class="bd od">Overdue</em>':t.due==today()?'<em class="bd dd">Due Today</em>':''):'';
-return `<div class="bb ${t.k}"><b class="${t.k=='r'?'rc':'gc'}">${inr(t.a)}</b> <small style="display:inline">${lab[t.k]}</small>${t.bill?`<small>Bill #${esc(t.bill)}</small>`:''}${t.note?`<div>${esc(t.note)}</div>`:''}${t.due?`<small>Due ${fd(t.due)} ${du}</small>`:''}<small>${fd(t.d)} ${t.t?new Date(t.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''} · Balance ${inr(t.run)}</small><button class="x" onclick="txForm('${p.id}','${t.k}','${t.id}')">Edit</button><button class="x" onclick="delTx('${t.id}')">Delete</button></div>`}).join(''):'<div class="em"><p>No entries yet.<br>Add the first one below.</p></div>'}</div>
-<div class="df"><button class="bt r" onclick="txForm('${p.id}','r')">${lab.r}</button><button class="bt g" onclick="txForm('${p.id}','g')">${lab.g}</button></div></div>`;
+el.innerHTML=`<div class="dn"><div class="dh"><button class="bt o sm bk" onclick="openP(null)">←</button>${av(p,n)}<div class="gr"><b>${esc(p.name)}</b><small>${p.y=='s'?'Supplier · ':''}${esc(p.phone)}</small></div><button class="bt o sm" onclick="pForm('${p.id}')">✎</button><button class="bt o sm" onclick="delP('${p.id}')">🗑</button></div>
+<div class="bc"><small>${n>0?'You will get':n<0?'You will give':'Settled'}</small><b class="${n>0?'gc':n<0?'rc':''}">${inr(Math.abs(n))}</b><div class="ac">${c&&b>0?`<button class="bt sm" onclick="remind('${p.id}')">Remind / QR</button>`:''}<button class="bt o sm" onclick="stmt('${p.id}')">PDF Statement</button><button class="bt o sm" onclick="csv('${p.id}')">CSV</button></div></div>
+<div class="th" id="th">${ts.length?ts.map(t=>{let du='';if(t.due&&t.k=='r'&&b>0){const k=dd(t.due);du=k>0?`<em class="bd od">${k} day${k>1?'s':''} overdue</em>`:k==0?'<em class="bd dd">Due Today</em>':''}
+return `<div class="bb ${t.k}"><b class="${t.k=='r'?'rc':'gc'}">${inr(t.a)}</b> <small style="display:inline">${lab[t.k]}</small>${t.bill?`<small>Bill #${esc(t.bill)}</small>`:''}${t.note?`<div>${esc(t.note)}</div>`:''}${t.due?`<small>Due ${fd(t.due)} ${du}</small>`:''}<small>${fd(t.d)} ${t.t?new Date(t.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):''} · Bal: ${inr(t.run)}</small><button class="x" onclick="txForm('${p.id}','${t.k}','${t.id}')">Edit</button><button class="x" onclick="delTx('${t.id}')">Delete</button></div>`}).join(''):'<div class="em"><p>No entries yet.<br>Add the first one below.</p></div>'}</div>
+<div class="df"><button class="bt g" onclick="txForm('${p.id}','g')">${lab.g}</button><button class="bt r" onclick="txForm('${p.id}','r')">${lab.r}</button></div></div>`;
 const th=$('#th');th.scrollTop=th.scrollHeight}
-function pForm(y,id){const p=id?D.P.find(x=>x.id==id):{};M(`<h3>${id?'Edit':'Add'} ${y=='c'?'Customer':'Supplier'}</h3><label>Name</label><input id="pn" value="${esc(p.name)}"><label>Phone (optional, for WhatsApp)</label><input id="pp" type="tel" value="${esc(p.phone)}"><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="saveP('${y}','${id||''}')">Save</button></div>`);$('#pn').focus()}
-function saveP(y,id){const n=$('#pn').value.trim();if(!n)return toast('Enter a name');const o={name:n,phone:$('#pp').value.trim()};if(id)Object.assign(D.P.find(x=>x.id==id),o);else D.P.push({id:uid(),y,c:Date.now(),...o});X();ref()}
-const delP=id=>ask('Delete this party and all its entries?',()=>{D.P=D.P.filter(p=>p.id!=id);D.T=D.T.filter(t=>t.p!=id);open=null;ref()});
+const sy=t=>{ty=t;$('#yc').className=t=='c'?'on':'';$('#ys').className=t=='s'?'on':''};
+function pForm(id,t){const p=id?D.P.find(x=>x.id==id):{};ty=t||'c';M(`<h3>${id?'Edit':'Add'} Party</h3>${id?'':`<div class="seg"><button id="yc" class="${ty=='c'?'on':''}" onclick="sy('c')">Customer</button><button id="ys" class="${ty=='s'?'on':''}" onclick="sy('s')">Supplier</button></div>`}<label>Name</label><input id="pn" value="${esc(p.name)}"><label>Phone (optional, for WhatsApp)</label><input id="pp" type="tel" value="${esc(p.phone)}"><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="saveP('${id||''}')">Save</button></div>`);$('#pn').focus()}
+function saveP(id){const n=$('#pn').value.trim();if(!n)return toast('Enter a name');const o={name:n,phone:$('#pp').value.trim(),u:Date.now()};let nid=id;
+if(id)Object.assign(D.P.find(x=>x.id==id),o);else{nid=uid();D.P.push({id:nid,y:ty,c:Date.now(),s:0,...o})}X();ref();if(!id)openP(nid)}
+const delP=id=>ask('Delete this party and all its entries?',()=>{D.P=D.P.filter(p=>p.id!=id);D.T=D.T.filter(t=>t.p!=id);D.X.push({id,u:Date.now(),s:0});open=null;ref()});
 function txForm(pid,k,id){const t=id?D.T.find(x=>x.id==id):{},p=D.P.find(x=>x.id==pid),c=p.y=='c';k=t.k||k;
 M(`<h3 class="${k=='r'?'rc':'gc'}">${id?'Edit: ':''}${k=='r'?(c?'You Gave':'Purchase / Bill'):(c?'You Got':'Payment Made')}</h3><label>Amount (tap + − × ÷ for quick sums)</label><input id="fa" inputmode="decimal" autocomplete="off" value="${t.a||''}" oninput="pv()"><div class="ops">${['+','−','×','÷','(',')','⌫'].map(o=>`<button type="button" onclick="op('${o}')">${o}</button>`).join('')}</div><div id="fv" class="pv"></div><label>Date</label><input id="fd" type="date" value="${t.d||today()}"><label>Bill / invoice no. (optional)</label><input id="fb" value="${esc(t.bill)}"><label>Note (optional)</label><input id="fn" value="${esc(t.note)}">${k=='r'?`<label>Payment due date (optional)</label><input id="fu" type="date" value="${t.due||''}">`:''}<div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt ${k}" onclick="saveTx('${pid}','${k}','${id||''}')">Save</button></div>`);pv();$('#fa').focus()}
 function pv(){const s=$('#fa').value,v=calc(s);$('#fv').textContent=s.trim()?(isNaN(v)?'Invalid expression':'= '+inr(v)):''}
 function op(c){const i=$('#fa');i.value=c=='⌫'?i.value.slice(0,-1):i.value+c;pv()}
 function saveTx(pid,k,id){const v=calc($('#fa').value);if(!(v>0))return toast('Enter a valid amount');
-const o={p:pid,k,a:v,d:$('#fd').value||today(),bill:$('#fb').value.trim(),note:$('#fn').value.trim(),due:$('#fu')?$('#fu').value:''};
-if(id)Object.assign(D.T.find(x=>x.id==id),o);else D.T.push({id:uid(),t:Date.now(),...o});X();ref()}
-const delTx=id=>ask('Delete this entry? Running balances will be recalculated.',()=>{D.T=D.T.filter(t=>t.id!=id);ref()});
-/* reminders, statement, csv */
-function remind(id){const p=D.P.find(x=>x.id==id),b=bal(id),r=D.pr,du=D.T.filter(t=>t.p==id&&t.k=='r'&&t.due).map(t=>t.due).sort()[0];
-const msg=`Namaste ${p.name},\nA gentle reminder from ${r.name||'us'}: your pending balance is ${inr(b)}${du?' (due by '+fd(du)+')':''}.`+(r.upi?`\nPay via UPI: ${r.upi}`:'')+'\nThank you!';
+const o={p:pid,k,a:v,d:$('#fd').value||today(),bill:$('#fb').value.trim(),note:$('#fn').value.trim(),due:$('#fu')?$('#fu').value:''};let nid=id;
+if(id)Object.assign(D.T.find(x=>x.id==id),o);else{nid=uid();D.T.push({id:nid,t:Date.now(),...o})}touch(pid);X();ref();if(!id)fx(k=='g'?'got':'gave',v,pid,nid)}
+const delTx=id=>ask('Delete this entry? Running balances will be recalculated.',()=>{const t=D.T.find(x=>x.id==id);D.T=D.T.filter(x=>x.id!=id);if(t)touch(t.p);ref()});
+/* ---- reminders, statement, csv ---- */
+function remind(id){const p=D.P.find(x=>x.id==id),b=bal(id),r=D.pr,du=D.T.filter(t=>t.p==id&&t.k=='r'&&t.due).map(t=>t.due).sort()[0],upi=(r.upi||'').replace(/\s/g,''),u=`upi://pay?pa=${upi}&pn=${encodeURIComponent((r.name||'Merchant').slice(0,24))}&am=${b.toFixed(2)}&cu=INR`;
+const msg=`Namaste ${p.name},\nA gentle reminder from ${r.name||'us'}: your pending balance is ${inr(b)}${du?' (due by '+fd(du)+')':''}.`+(upi?`\nPay via UPI: ${u}`:'')+'\nThank you!';
 let ph=(p.phone||'').replace(/\D/g,'');if(ph.length==10)ph='91'+ph;
-M(`<h3>Payment Reminder</h3>${r.upi?'<canvas id="qc"></canvas>':'<p class="pv">Add your UPI ID in ⚙ Settings to show a payment QR.</p>'}<textarea id="rm" rows="5">${esc(msg)}</textarea><div class="ac"><button class="bt o" onclick="rcp()">Copy Reminder</button><button class="bt g" onclick="window.open('https://wa.me/${ph}?text='+encodeURIComponent($('#rm').value),'_blank')">WhatsApp</button></div>`);
-if(r.upi)try{drawQR($('#qc'),`upi://pay?pa=${r.upi.replace(/\s/g,'')}&pn=${encodeURIComponent((r.name||'Merchant').slice(0,24))}&am=${b.toFixed(2)}&cu=INR`)}catch(e){$('#qc').replaceWith('QR unavailable: UPI ID or name too long')}}
+M(`<h3>Payment Reminder</h3>${upi?'<canvas id="qc"></canvas>':'<p class="pv">Add your UPI ID in ⚙ Settings to show a payment QR.</p>'}<textarea id="rm" rows="5">${esc(msg)}</textarea><div class="ac"><button class="bt o" onclick="rcp()">Copy Reminder</button><button class="bt g" onclick="window.open('https://wa.me/${ph}?text='+encodeURIComponent($('#rm').value),'_blank')">WhatsApp</button></div>`);
+if(upi)try{drawQR($('#qc'),u)}catch(e){$('#qc').replaceWith('QR unavailable: UPI ID or name too long')}}
 function rcp(){const t=$('#rm');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(()=>document.execCommand('copy'));toast('Copied')}
 function stmt(id){const p=D.P.find(x=>x.id==id),r=D.pr,c=p.y=='c';let run=0;
 const rows=sorted(D.T.filter(t=>t.p==id)).map(t=>{run=R2(run+(t.k=='r'?t.a:-t.a));return `<tr><td>${fd(t.d)}</td><td>${esc(t.bill)}</td><td>${esc(t.note)}</td><td class="n">${t.k=='r'?inr(t.a):''}</td><td class="n">${t.k=='g'?inr(t.a):''}</td><td class="n">${inr(run)}</td></tr>`}).join('');
-$('#stmt').innerHTML=`<h1>${esc(r.name||'My Business')}</h1><p>${esc(r.phone)}<br>${esc(r.addr)}</p><hr><h2>Account Statement</h2><p><b>${esc(p.name)}</b> ${esc(p.phone)} (${c?'Customer':'Supplier'}) · As on ${fd(today())}</p><table><tr><th>Date</th><th>Bill</th><th>Details</th><th>${c?'You Gave':'Purchase'}</th><th>${c?'You Got':'Paid'}</th><th>Balance</th></tr>${rows}</table><h3>Closing balance: ${inr(Math.abs(run))} (${lbl(p.y,run)})</h3>`;setTimeout(()=>window.print(),60)}
+$('#stmt').innerHTML=`<h1>${esc(r.name||'My Business')}</h1><p>${esc(r.phone)}<br>${esc(r.addr)}</p><hr><h2>Account Statement</h2><p><b>${esc(p.name)}</b> ${esc(p.phone)} (${c?'Customer':'Supplier'}) · As on ${fd(today())}</p><table><tr><th>Date</th><th>Bill</th><th>Details</th><th>${c?'You Gave':'Purchase'}</th><th>${c?'You Got':'Paid'}</th><th>Balance</th></tr>${rows}</table><h3>Closing balance: ${inr(Math.abs(net(p)))} (${net(p)>0?'You will get':net(p)<0?'You will give':'Settled'})</h3>`;setTimeout(()=>window.print(),60)}
 function csv(id){const p=D.P.find(x=>x.id==id),qq=s=>'"'+String(s??'').replace(/"/g,'""')+'"';let run=0;
 const L=[['Date','Bill No','Note','Gave / Purchase','Got / Paid','Balance'].map(qq).join(',')];
 sorted(D.T.filter(t=>t.p==id)).forEach(t=>{run=R2(run+(t.k=='r'?t.a:-t.a));L.push([t.d,t.bill,t.note,t.k=='r'?t.a:'',t.k=='g'?t.a:'',run].map(qq).join(','))});
 dl(p.name+'-statement.csv','\ufeff'+L.join('\n'),'text/csv')}
-/* settings, backup, lock */
-function sett(){const p=D.pr;M(`<h3>Business Profile & Settings</h3><label>Business name</label><input id="sn" value="${esc(p.name)}"><label>Phone</label><input id="sp" type="tel" value="${esc(p.phone)}"><label>UPI ID</label><input id="su" value="${esc(p.upi)}" placeholder="name@bank"><label>GSTIN / Address</label><textarea id="sa" rows="2">${esc(p.addr)}</textarea><label>4-digit app PIN (blank = no lock)</label><input id="sx" type="password" inputmode="numeric" maxlength="4" value="${esc(p.pin)}"><div class="ac"><button class="bt o" onclick="bk()">Export Full Backup (.json)</button><button class="bt o" onclick="$('#fi').click()">Import / Merge Restore</button></div><p class="pv">Home screen: Android Chrome ⋮ menu → Install app. iPhone Safari Share → Add to Home Screen. Use the hosted version for a real app icon.</p><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="sv()">Save</button></div>`)}
-function sv(){const x=$('#sx').value.trim();if(x&&!/^\d{4}$/.test(x))return toast('PIN must be 4 digits');Object.assign(D.pr,{name:$('#sn').value.trim(),phone:$('#sp').value.trim(),upi:$('#su').value.trim(),addr:$('#sa').value.trim(),pin:x});X();ref()}
-const bk=()=>dl('KhataBook-Backup-'+today()+'.json',JSON.stringify({app:'khatabook-pro',v:1,data:D}),'application/json');
-function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),d=o.data;
-if(o.app!='khatabook-pro'||!Array.isArray(d.P)||!Array.isArray(d.T)||!d.P.every(p=>p&&p.id&&p.name&&(p.y=='c'||p.y=='s'))||!d.T.every(t=>t&&t.id&&t.p&&(t.k=='r'||t.k=='g')&&typeof t.a=='number'&&t.d))throw 0;
-const ip=new Set(D.P.map(p=>p.id)),it=new Set(D.T.map(t=>t.id));let np=0,nt=0;
-d.P.forEach(p=>{if(!ip.has(p.id)){D.P.push(p);np++}});d.T.forEach(t=>{if(!it.has(t.id)){D.T.push(t);nt++}});X();ref();toast(`Merged ${np} parties, ${nt} entries`)}catch(e){toast('Invalid backup file')}el.value=''};r.readAsText(f)}
+/* ---- command palette (Ctrl/Cmd + K) ---- */
+function cmdk(){M(`<h3>Quick find</h3><input id="ck" placeholder="Type a party name, Enter opens" autocomplete="off" oninput="ckl()" onkeydown="if(event.key=='Enter'){const b=$('#cl button');b&&b.click()}"><div id="cl"></div>`);$('#ck').focus();ckl()}
+function ckl(){const s=$('#ck').value.toLowerCase();$('#cl').innerHTML=D.P.filter(p=>p.name.toLowerCase().includes(s)).slice(0,8).map(p=>`<div class="row" style="cursor:default;margin-top:8px"><div class="gr"><b>${esc(p.name)}</b></div><button class="bt sm" onclick="X();openP('${p.id}')">Open</button><button class="bt g sm" onclick="X();txForm('${p.id}','g')">Got</button><button class="bt r sm" onclick="X();txForm('${p.id}','r')">Gave</button></div>`).join('')||'<p class="pv">No match</p>'}
+/* ---- settings ---- */
+const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ipr;
+function sett(){const p=D.pr,http=location.protocol.startsWith('http'),u=cloud.user,mode=SA?'Installed app':location.protocol=='file:'?'Local offline file':'Hosted (browser)';
+const cl=!cfgOK()||!http?'<p class="pv">Cloud sync is off in this version (needs the hosted app plus Firebase setup). Everything is saved on this device.</p>':!FB?'<p class="pv">Cloud sync is unavailable right now (no connection to Firebase). Your data stays on this device.</p>':u?`<p class="pv">Signed in as ${esc(u.email||'')}</p><div class="ac"><button class="bt o" onclick="signOut()">Sign out</button></div>`:'<p class="pv">Sign in to back up and sync your own ledger across your devices.</p><div class="ac"><button class="bt" onclick="signIn()">Sign in with Google</button></div>';
+M(`<h3>Settings</h3><div class="sec"><b>Business profile</b><label>Business name</label><input id="sn" value="${esc(p.name)}"><label>Phone</label><input id="sp" type="tel" value="${esc(p.phone)}"><label>UPI ID</label><input id="su" value="${esc(p.upi)}" placeholder="name@bank"><label>GSTIN / Address</label><textarea id="sa" rows="2">${esc(p.addr)}</textarea></div>
+<div class="sec"><b>Cloud sync</b>${cl}</div>
+<div class="sec"><b>Preferences</b><label class="sw"><span>Transaction sound effects</span><input type="checkbox" id="ss" ${p.snd?'checked':''} onchange="D.pr.snd=this.checked?1:0;D.pr.u=Date.now();save();if(this.checked)snd('got')"></label><label>4-digit app PIN (blank = no lock)</label><input id="sx" type="password" inputmode="numeric" maxlength="4" value="${esc(p.pin)}"></div>
+<div class="sec"><b>Backup</b><div class="ac"><button class="bt o" onclick="bk()">Export Backup (.json)</button><button class="bt o" onclick="$('#fi').click()">Import / Merge</button></div></div>
+<div class="sec"><b>App · v${APP_VERSION}</b><div class="pv">Mode: ${mode}</div><div class="ac"><button class="bt o" onclick="dl('KhataBook-Pro-Offline.html',buildOffline(),'text/html')">Save Offline App (.html)</button><button class="bt o" onclick="checkUpd(true)">Check for Updates</button>${http&&!SA?'<button class="bt o" onclick="inst()">Install App</button>':''}</div></div>
+<div class="ac"><button class="bt o" onclick="X()">Close</button><button class="bt" onclick="sv()">Save</button></div>`)}
+function sv(){const x=$('#sx').value.trim();if(x&&!/^\d{4}$/.test(x))return toast('PIN must be 4 digits');Object.assign(D.pr,{name:$('#sn').value.trim(),phone:$('#sp').value.trim(),upi:$('#su').value.trim(),addr:$('#sa').value.trim(),pin:x,u:Date.now()});X();ref()}
+const bk=()=>dl('KhataBook-Backup-'+today()+'.json',JSON.stringify({app:'khatabook-pro',v:2,data:exp()}),'application/json');
+function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!='khatabook-pro'||!valid(o.data))throw 0;const m=mergeIn(o.data);X();ref();toast(`Merged ${m[0]} parties, ${m[1]} entries`)}catch(e){toast('Invalid backup file')}el.value=''};r.readAsText(f)}
+function inst(){if(ipr){ipr.prompt();ipr=null}else M(`<h3>Add to Home Screen</h3><p style="margin:10px 0"><b>Android (Chrome):</b> tap the ⋮ menu, then Install app.</p><p style="margin:10px 0"><b>iPhone (Safari):</b> tap Share, then Add to Home Screen.</p><p style="margin:10px 0"><b>PC (Chrome / Edge):</b> click the install icon in the address bar.</p><div class="ac"><button class="bt" onclick="X()">OK</button></div>`)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ipr=e});
 function lock(){const el=$('#lk');if(!D.pr.pin){el.style.display='none';return}let e='';el.style.display='flex';
 const dr=()=>{el.innerHTML=`<div class="lc"><h2>🔒 KhataBook Pro</h2><div class="dots">${[0,1,2,3].map(i=>i<e.length?'●':'○').join(' ')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></div>`;
 el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='⌫')e=e.slice(0,-1);else if(k&&e.length<4)e+=k;if(e.length==4){if(e==D.pr.pin){el.style.display='none';return}toast('Wrong PIN');e=''}dr()})};dr()}
-function updBanner(){if($('#ub'))return;const d=document.createElement('div');d.id='ub';d.innerHTML='<span>✨ New version ready</span><button class="bt sm" onclick="location.reload()">Update now</button>';document.body.appendChild(d)}
+/* ---- offline copy with embedded ledger + updater ---- */
+const ST='<scr'+'ipt',EN='</scr'+'ipt>',EMB=new RegExp(ST+' id="embedded-ledger-state"[\\s\\S]*?'+EN);
+function inject(html,st){const blk=ST+' id="embedded-ledger-state" type="application/json">'+JSON.stringify(st).replace(/</g,'\\u003c')+EN;return html.replace(EMB,'').replace(/<link rel="manifest"[^>]*>/g,'').replace(ST+'>',()=>blk+ST+'>')}
+const buildOffline=()=>inject(SRC,exp());
+function embedded(){try{const e=document.getElementById('embedded-ledger-state'),t=e&&e.textContent.trim();return t?JSON.parse(t):null}catch(x){return null}}
+const vnum=v=>String(v).split('.').map(n=>+n||0),newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++)if((x[i]||0)!=(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
+async function checkUpd(manual){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000),r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);const h=await r.text(),m=/const APP_VERSION\s*=\s*'([\d.]+)'/.exec(h);
+if(m&&newer(m[1],APP_VERSION)){updHtml=h;updVer=m[1];showUpd(m[1]);return}if(manual)toast('You are on the latest version (v'+APP_VERSION+')')}catch(e){if(manual)toast('Could not check for updates (offline?)')}}
+let updVer='';
+function showUpd(v){if($('#ub')||(!v&&sessionStorage.kbLater))return;const d=document.createElement('div');d.id='ub';d.innerHTML=`<span>✨ New Update Available${v?' (v'+esc(v)+')':''}! Your ledger data stays 100% safe.</span><span style="display:flex;gap:6px"><button class="bt sm" onclick="applyUpd()">Update Now</button><button class="bt o sm" onclick="try{sessionStorage.kbLater=1}catch(e){}this.closest('#ub').remove()">Later</button></span>`;document.body.appendChild(d)}
+async function applyUpd(){const b=$('#ub .bt');if(b)b.disabled=true;
+if(location.protocol.startsWith('http')){save();try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.update();const w=r.waiting||r.installing;if(w)w.postMessage('SKIP_WAITING')}}catch(e){}
+try{await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()}
+else{if(!updHtml)await checkUpd(true);if(updHtml){dl('KhataBook-Pro-Offline-v'+updVer+'.html',inject(updHtml,exp()),'text/html');toast('Updated file downloaded. Open it to continue.')}const u=$('#ub');if(u)u.remove()}}
+/* ---- Google sign-in + Firestore sync (strictly under users/{uid}) ---- */
+async function initCloud(){if(!location.protocol.startsWith('http')||!cfgOK()){setPill();return}
+try{const V='https://www.gstatic.com/firebasejs/11.0.2/',[A,Au,Fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+const app=A.initializeApp(FIREBASE_CONFIG),auth=Au.getAuth(app);let db;try{db=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){db=Fs.getFirestore(app)}
+FB={Au,Fs,auth,db};Au.onAuthStateChanged(auth,u=>{onUser(u).catch(()=>{})},()=>{})}catch(e){FB=null;setPill()}}
+async function onUser(u){cloud.unsubs.forEach(f=>{try{f()}catch(e){}});cloud.unsubs=[];const n=u?u.uid:'guest';
+if(n!=ns){ready=false;D=blank();open=null;X();cloud.sent.clear();ns=n;await load(ns);ready=true}
+cloud.user=u;lss('kb_last_ns',ns);lss('kb_email',u?u.email||'':null);render();setPill();if(u){await guestMigrate();attach()}}
+async function guestMigrate(){if(ns=='guest')return;const g=await loadRaw('guest');if(!g||(!g.P.length&&!g.T.length))return;gmig=g;
+M(`<h3>Import offline entries?</h3><p style="margin:10px 0">Import ${g.P.length} parties and ${g.T.length} entries saved on this device into ${esc(cloud.user.email||'your Google account')}?</p><div class="ac"><button class="bt o" onclick="X()">Not now</button><button class="bt" onclick="doMig()">Import</button></div>`)}
+function doMig(){X();const m=mergeIn(gmig);gmig=null;wipeGuest();save();render();toast(`Imported ${m[0]} parties, ${m[1]} entries`)}
+function attach(){const{Fs,db}=FB,uid=cloud.user.uid;
+cloud.unsubs.push(Fs.onSnapshot(Fs.collection(db,'users',uid,'customers'),s=>{if(ns==uid)mergeRemote(s.docs.map(d=>d.data()))},()=>{}));
+cloud.unsubs.push(Fs.onSnapshot(Fs.doc(db,'users',uid,'settings','main'),s=>{if(ns!=uid||!s.exists())return;const r=s.data();if((r.u||0)>(D.pr.u||0)){['name','phone','upi','addr','snd'].forEach(k=>{if(k in r)D.pr[k]=r[k]});D.pr.u=D.pr.s=r.u;save();if(open)det()}},()=>{}));push()}
+function mergeRemote(docs){let ch=false;docs.forEach(r=>{if(!r||!r.id)return;const l=D.P.find(p=>p.id==r.id),lx=D.X.find(x=>x.id==r.id);
+if(r.del){if(l&&(r.u||0)>=(l.u||0)){D.P=D.P.filter(p=>p.id!=r.id);D.T=D.T.filter(t=>t.p!=r.id);ch=true}if(!lx){D.X.push({id:r.id,u:r.u||0,s:r.u||0});ch=true}return}
+if(lx&&(lx.u||0)>(r.u||0))return;
+if(!l||(r.u||0)>(l.u||0)){const{T,...p}=r;p.s=p.u;if(!p.name||(p.y!='c'&&p.y!='s'))return;if(l)Object.assign(l,p);else D.P.push(p);D.T=D.T.filter(t=>t.p!=r.id).concat((Array.isArray(T)?T:[]).filter(t=>t&&t.id&&typeof t.a=='number'&&(t.k=='r'||t.k=='g')));ch=true}});
+if(ch){save();render();if(open)det()}}
+function push(){if(!FB||!cloud.user||ns!=cloud.user.uid)return;const{Fs,db}=FB,uid=cloud.user.uid,dr=(c,i)=>Fs.doc(db,'users',uid,c,i);
+D.P.forEach(p=>{if((p.u||0)>(p.s||0)){const k=p.id+':'+p.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=p.u,{s,...o}=p;Fs.setDoc(dr('customers',p.id),{...o,T:D.T.filter(t=>t.p==p.id)}).then(()=>{if(p.u==u)p.s=u}).catch(()=>cloud.sent.delete(k))}});
+D.X.forEach(x=>{if((x.u||0)>(x.s||0)){const k='x'+x.id+':'+x.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=x.u;Fs.setDoc(dr('customers',x.id),{id:x.id,del:true,u}).then(()=>{x.s=u}).catch(()=>cloud.sent.delete(k))}});
+const pr=D.pr;if((pr.u||0)>(pr.s||0)){const k='pr:'+pr.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=pr.u;Fs.setDoc(dr('settings','main'),{name:pr.name||'',phone:pr.phone||'',upi:pr.upi||'',addr:pr.addr||'',snd:pr.snd?1:0,u}).then(()=>{pr.s=u}).catch(()=>cloud.sent.delete(k))}}
+async function signIn(){if(!FB)return toast('Cloud sync is not available here');try{await FB.Au.signInWithPopup(FB.auth,new FB.Au.GoogleAuthProvider());X()}catch(e){toast(e&&e.code=='auth/popup-blocked'?'Allow pop-ups, then try again':'Sign-in cancelled')}}
+async function signOut(){if(!FB)return;try{await FB.Au.signOut(FB.auth);X();toast('Signed out')}catch(e){toast('Could not sign out')}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)updBanner();had=true})}
-let ipr;const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(!SA&&location.protocol.startsWith('http'))$('#ib').style.display='';
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ipr=e});
-const inst=()=>{if(ipr){ipr.prompt();ipr.userChoice.then(c=>{if(c.outcome=='accepted')$('#ib').style.display='none'});ipr=null}else M(`<h3>Add to Home Screen</h3><p style="margin:10px 0"><b>Android (Chrome):</b> tap the ⋮ menu, then Install app.</p><p style="margin:10px 0"><b>iPhone (Safari):</b> tap Share, then Add to Home Screen.</p><p style="margin:10px 0"><b>PC (Chrome / Edge):</b> click the install icon in the address bar.</p><div class="ac"><button class="bt" onclick="X()">OK</button></div>`)};
-addEventListener('appinstalled',()=>$('#ib').style.display='none');
+function updBanner(){showUpd('')}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){history.pushState({},'');addEventListener('popstate',()=>{if($('#md').style.display=='flex')X();else if(open)openP(null);else toast('Swipe up to exit');history.pushState({},'')})}
-addEventListener('keydown',e=>{if(e.key=='Escape')X()});addEventListener('online',st);addEventListener('offline',st);
-(async()=>{await load();ready=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-qi=Math.floor(Math.random()*QS.length);nq();setInterval(nq,30000);st();render();lock()})();
+addEventListener('online',setPill);addEventListener('offline',setPill);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();cmdk()}else if(e.key=='Escape')X()});
+matchMedia('(min-width:901px)').addEventListener&&matchMedia('(min-width:901px)').addEventListener('change',()=>{render();det()});
+if(SA){history.pushState({},'');addEventListener('popstate',()=>{if($('#md').style.display=='flex')X();else if(open)openP(null);else toast('Swipe up to exit');history.pushState({},'')})}
+(async()=>{ns=lsg('kb_last_ns')||'guest';await load(ns);ready=true;
+const em=embedded();if(em&&valid(em)&&lsg('kb_emb')!=String(em.t)){mergeIn(em);lss('kb_emb',String(em.t));save()}
+qi=Math.floor(Math.random()*QS.length);nq();render();lock();setPill();initCloud();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setTimeout(()=>{if(navigator.onLine)checkUpd(false)},4000)})();
 </script></body></html>
