@@ -89,7 +89,7 @@ textarea{margin-top:8px}.pv{color:var(--m);font-size:13px;margin-top:4px}
 <input type="file" id="fi" accept=".json,application/json" hidden onchange="imp(this)">
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<link rel="manifest"[^>]*>/g,'');
-const APP_VERSION='2.0.4',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
+const APP_VERSION='2.0.6',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
 /* ================= FIREBASE_CONFIG (cloud sync, optional) =================
  Setup (free Spark plan):
  1) console.firebase.google.com > Add project > Build > Authentication > Sign-in method > enable Google.
@@ -102,8 +102,8 @@ const APP_VERSION='2.0.4',UPDATE_URL='https://pranshulayek057.github.io/khataboo
         match /users/{userId}/{document=**} { allow read, write: if request.auth != null && request.auth.uid == userId; }
       } }
  Leave the placeholders and the app simply runs in 100% local offline mode. */
-const FIREBASE_CONFIG={apiKey:"AIzaSyDWOF6iHD-jSJfJwRnWDEft202af-I843g",authDomain:"khatabook-a6a11.firebaseapp.com",projectId:"khatabook-a6a11",storageBucket:"khatabook-a6a11.firebasestorage.app",messagingSenderId:"537655480099",appId:"1:537655480099:web:322f342761a6c26eb74696"};
-const fbcfg=()=>{try{const o=JSON.parse(lsg('kb_fbcfg'));if(o&&o.apiKey&&o.projectId)return o}catch(e){}return FIREBASE_CONFIG};
+const FIREBASE_CONFIG={apiKey:"AIzaSyDWOF6iHD-j5JfJmRnWDEFt2O2af-I843g",authDomain:"khatabook-a6a11.firebaseapp.com",projectId:"khatabook-a6a11",storageBucket:"khatabook-a6a11.firebasestorage.app",messagingSenderId:"537655480099",appId:"1:537655480099:web:322f342761a6c26eb74696"};
+const fbcfg=()=>{try{const o=JSON.parse(lsg('kb_fbcfg'));if(o&&o.apiKey&&o.projectId&&o._b===FIREBASE_CONFIG.apiKey)return o}catch(e){}return FIREBASE_CONFIG};
 const cfgOK=()=>{const c=fbcfg();return !/^YOUR_/.test(c.apiKey)&&!/^YOUR_/.test(c.projectId)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -337,14 +337,25 @@ const AUTH_ERR={'auth/unauthorized-domain':['This website is not authorized for 
 'auth/internal-error':['Sign-in hit an internal error.','Often caused by blocked cookies or a private window. Try a normal window or "Try another way".'],
 'cloud/unavailable':['Cloud sync is not available right now.','Check your internet, then open Settings and tap Retry.']};
 function authErr(e){const c=(e&&e.code)||'unknown',kk=/api-key/.test(c),m=AUTH_ERR[c]||(kk?AUTH_ERR['auth/invalid-api-key']:null)||['Sign-in failed.','Please try again. If it keeps failing, note the error code below.'],alt=/popup|internal|storage/.test(c);
-M(`<h3>Couldn't sign in</h3><p style="margin:10px 0"><b>${esc(m[0])}</b></p><p class="pv">${esc(m[1])}</p><p class="pv">Error code: ${esc(c)}</p><div class="ac"><button class="bt o" onclick="X()">OK</button>${alt&&FB?'<button class="bt" onclick="signRedirect()">Try another way</button>':''}${kk?'<button class="bt o" onclick="testCfg()">Test settings</button><button class="bt" onclick="cfgForm()">Fix Firebase settings</button>':''}</div>`)}
+const ki=kk?`<p class="pv" style="margin-top:8px">The app is using key <b>${esc(maskK(fbcfg().apiKey))}</b> (${lsg('kb_fbcfg')?'pasted on this device':'built into the app'}) for project <b>${esc(fbcfg().projectId)}</b>.</p><label>Paste the Web API Key from Firebase Console &gt; Project settings &gt; General</label><input id="nk" placeholder="AIza…" autocomplete="off" autocapitalize="off">`:'';
+M(`<h3>Couldn't sign in</h3><p style="margin:10px 0"><b>${esc(m[0])}</b></p><p class="pv">${esc(m[1])}</p>${ki}<p class="pv">Error code: ${esc(c)}</p><div class="ac">${kk?'':'<button class="bt o" onclick="X()">OK</button>'}${alt&&FB?'<button class="bt" onclick="signRedirect()">Try another way</button>':''}${kk?'<button class="bt" onclick="repairKey()">Auto-repair key</button><button class="bt o" onclick="saveKey()">Save key &amp; retry</button><button class="bt o" onclick="testCfg()">Test settings</button><button class="bt o" onclick="cfgForm()">Fix Firebase settings</button>':''}</div>`)}
 async function signIn(){if(!FB)return authErr({code:'cloud/unavailable'});const P=new FB.Au.GoogleAuthProvider();try{if(navigator.standalone===true){await FB.Au.signInWithRedirect(FB.auth,P);return}await FB.Au.signInWithPopup(FB.auth,P);X();hideWelcome()}catch(e){authErr(e)}}
 async function signRedirect(){X();try{await FB.Au.signInWithRedirect(FB.auth,new FB.Au.GoogleAuthProvider())}catch(e){authErr(e)}}
 async function signOut(){if(!FB)return;try{await FB.Au.signOut(FB.auth);lss('kb_skip',null);X();toast('Signed out')}catch(e){toast('Could not sign out')}}
 function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+'["\']?\\s*:\\s*["\']([^"\']+)["\']').exec(t);if(m)o[k]=m[1].trim()});return o}
-function saveCfg(){const o=parseCfg($('#fc').value);if(!/^AIza[0-9A-Za-z_-]{35}$/.test(o.apiKey||''))return toast('The API key looks wrong. Copy it again from Firebase.');if(!o.projectId||!o.appId||!o.authDomain)return toast('Incomplete. Paste the whole firebaseConfig block.');lss('kb_fbcfg',JSON.stringify(o));toast('Saved. Restarting…');setTimeout(()=>location.reload(),600)}
+function applyKey(k){if(!/^AIza[0-9A-Za-z_-]{35}$/.test(k))return toast('That is not a valid API key format (starts with AIza, 39 characters).');lss('kb_fbcfg',JSON.stringify({...fbcfg(),apiKey:k,_b:FIREBASE_CONFIG.apiKey}));toast('Saved. Restarting…');setTimeout(()=>location.reload(),600)}
+const saveKey=()=>applyKey(($('#nk').value||'').trim());
+const CONF={O:['0'],'0':['O'],I:['l','1'],l:['I','1'],'1':['I','l'],S:['5'],'5':['S'],B:['8'],'8':['B']};
+function variants(k){let out=[''];for(let i=0;i<k.length;i++){const ch=k[i],o=i<6?[ch]:[ch,...(CONF[ch]||[])],n=[];for(const p of out)for(const x of o)n.push(p+x);out=n}return out}
+async function keyOK(k){try{const r=await fetch('https://www.googleapis.com/identitytoolkit/v3/relyingparty/getProjectConfig?key='+encodeURIComponent(k),{cache:'no-store'}),j=await r.json();return !j.error}catch(e){return null}}
+async function repairKey(){const c=fbcfg(),cnt=c.apiKey.split('').reduce((a,ch,i)=>a*(i<6?1:1+(CONF[ch]||[]).length),1);
+if(cnt>1500){return M('<h3>Cannot repair automatically</h3><p class="pv">Too many look-alike characters. Paste the key or the full settings instead.</p><div class="ac"><button class="bt" onclick="cfgForm()">Paste settings</button></div>')}
+const vs=variants(c.apiKey);M(`<h3>Repairing the key…</h3><p class="pv">Asking Google about ${vs.length} look-alike versions of your key (O/0, I/l/1, S/5, B/8). This takes a few seconds.</p>`);
+for(let i=0;i<vs.length;i+=8){const b=vs.slice(i,i+8),r=await Promise.all(b.map(keyOK));if(r.every(x=>x===null)){X();return authErr({code:'auth/network-request-failed'})}const h=r.findIndex(x=>x===true);if(h>=0){M('<h3>Found the correct key ✅</h3><p class="pv">Saved. Restarting…</p>');return applyKey(b[h])}}
+M(`<h3>Could not repair automatically</h3><p class="pv">None of the ${vs.length} look-alike versions was accepted by Google. In Firebase Console copy the Web API Key (use the copy button) and paste it here.</p><div class="ac"><button class="bt" onclick="cfgForm()">Paste settings</button></div>`)}
+function saveCfg(){const raw=$('#fc').value.trim();if(/^AIza/.test(raw)&&!/\s/.test(raw))return applyKey(raw);const o=parseCfg($('#fc').value);if(!/^AIza[0-9A-Za-z_-]{35}$/.test(o.apiKey||''))return toast('The API key looks wrong. Copy it again from Firebase.');if(!o.projectId||!o.appId||!o.authDomain)return toast('Incomplete. Paste the whole firebaseConfig block.');lss('kb_fbcfg',JSON.stringify({...o,_b:FIREBASE_CONFIG.apiKey}));toast('Saved. Restarting…');setTimeout(()=>location.reload(),600)}
 const resetCfg=()=>{lss('kb_fbcfg',null);location.reload()};
-function cfgForm(){M(`<h3>Firebase settings</h3><p class="pv">Now using key ${esc(maskK(fbcfg().apiKey))} for project ${esc(fbcfg().projectId)}.<br>Firebase Console > Project settings (gear icon) > General > Your apps > SDK setup and configuration > Config. Tap Copy, then paste the whole block here.</p><textarea id="fc" rows="9" placeholder="const firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ... };" style="font-size:13px"></textarea><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="saveCfg()">Save &amp; restart</button></div>${lsg('kb_fbcfg')?'<div class="ac"><button class="bt o" onclick="resetCfg()">Use the built-in settings</button></div>':''}`)}
+function cfgForm(){M(`<h3>Firebase settings</h3><p class="pv">Now using key ${esc(maskK(fbcfg().apiKey))} for project ${esc(fbcfg().projectId)}.<br>Firebase Console > Project settings (gear icon) > General > Your apps > SDK setup and configuration > Config. Tap Copy, then paste the whole block here.</p><textarea id="fc" rows="9" placeholder="Paste the whole firebaseConfig block, or only the Web API key (AIza…)" style="font-size:13px"></textarea><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="saveCfg()">Save &amp; restart</button></div>${lsg('kb_fbcfg')?'<div class="ac"><button class="bt o" onclick="resetCfg()">Use the built-in settings</button></div>':''}`)}
 const maskK=k=>String(k||'').slice(0,8)+'…'+String(k||'').slice(-4);
 async function testCfg(){const c=fbcfg(),host=location.hostname,L=[];
 M(`<h3>Checking Firebase settings…</h3><p class="pv">Key ${esc(maskK(c.apiKey))} · project ${esc(c.projectId)}</p>`);
