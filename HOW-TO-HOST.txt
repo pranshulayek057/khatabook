@@ -1,0 +1,3 @@
+KhataBook Pro v2 - upload ALL files to your GitHub repo (replace the old ones): index.html, sw.js, manifest.webmanifest and the 5 .png files.
+Always upload BOTH index.html and sw.js when updating. Keep the same repo name so your link and saved data stay the same.
+Cloud sync setup: see FIREBASE-SETUP.txt (optional).
