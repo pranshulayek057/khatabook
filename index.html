@@ -89,7 +89,7 @@ textarea{margin-top:8px}.pv{color:var(--m);font-size:13px;margin-top:4px}
 <input type="file" id="fi" accept=".json,application/json" hidden onchange="imp(this)">
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<link rel="manifest"[^>]*>/g,'');
-const APP_VERSION='2.0.2',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
+const APP_VERSION='2.0.3',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
 /* ================= FIREBASE_CONFIG (cloud sync, optional) =================
  Setup (free Spark plan):
  1) console.firebase.google.com > Add project > Build > Authentication > Sign-in method > enable Google.
@@ -103,7 +103,8 @@ const APP_VERSION='2.0.2',UPDATE_URL='https://pranshulayek057.github.io/khataboo
       } }
  Leave the placeholders and the app simply runs in 100% local offline mode. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyDWOF6iHD-jSJfJwRnWDEft202af-I843g",authDomain:"khatabook-a6a11.firebaseapp.com",projectId:"khatabook-a6a11",storageBucket:"khatabook-a6a11.firebasestorage.app",messagingSenderId:"537655480099",appId:"1:537655480099:web:322f342761a6c26eb74696"};
-const cfgOK=()=>!/^YOUR_/.test(FIREBASE_CONFIG.apiKey)&&!/^YOUR_/.test(FIREBASE_CONFIG.projectId);
+const fbcfg=()=>{try{const o=JSON.parse(lsg('kb_fbcfg'));if(o&&o.apiKey&&o.projectId)return o}catch(e){}return FIREBASE_CONFIG};
+const cfgOK=()=>{const c=fbcfg();return !/^YOUR_/.test(c.apiKey)&&!/^YOUR_/.test(c.projectId)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2});
@@ -275,7 +276,7 @@ const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function sett(){const p=D.pr,http=location.protocol.startsWith('http'),u=cloud.user,mode=SA?'Installed app':location.protocol=='file:'?'Local offline file':'Hosted (browser)';
 const cl=cst=='file'?'<p class="pv">You opened the offline file. Cloud sync works only in the hosted app link (https://pranshulayek057.github.io/khatabook/).</p>':cst=='nocfg'?'<p class="pv">Cloud sync is not configured in this copy of the app (Firebase settings missing). Everything is saved on this device.</p>':(cst=='loading'||cst=='init')?'<p class="pv">Connecting to cloud sync…</p>':!FB?'<p class="pv">Could not reach Google/Firebase (check your internet).</p><div class="ac"><button class="bt o" onclick="retryCloud()">Retry</button></div>':u?`<p class="pv">Signed in as ${esc(u.email||'')}</p><div class="ac"><button class="bt o" onclick="signOut()">Sign out</button></div>`:'<p class="pv">Sign in to back up and sync your own ledger across your devices.</p><div class="ac"><button class="bt" onclick="signIn()">Sign in with Google</button></div>';
 M(`<h3>Settings</h3><div class="sec"><b>Business profile</b><label>Business name</label><input id="sn" value="${esc(p.name)}"><label>Phone</label><input id="sp" type="tel" value="${esc(p.phone)}"><label>UPI ID</label><input id="su" value="${esc(p.upi)}" placeholder="name@bank"><label>GSTIN / Address</label><textarea id="sa" rows="2">${esc(p.addr)}</textarea></div>
-<div class="sec"><b>Cloud sync</b>${cl}</div>
+<div class="sec"><b>Cloud sync</b>${cl}${http?'<div class="ac"><button class="bt o" onclick="cfgForm()">Firebase settings</button></div>':''}</div>
 <div class="sec"><b>Preferences</b><label class="sw"><span>Transaction sound effects</span><input type="checkbox" id="ss" ${p.snd?'checked':''} onchange="D.pr.snd=this.checked?1:0;D.pr.u=Date.now();save();if(this.checked)snd('got')"></label><label>4-digit app PIN (blank = no lock)</label><input id="sx" type="password" inputmode="numeric" maxlength="4" value="${esc(p.pin)}"></div>
 <div class="sec"><b>Backup</b><div class="ac"><button class="bt o" onclick="bk()">Export Backup (.json)</button><button class="bt o" onclick="$('#fi').click()">Import / Merge</button></div></div>
 <div class="sec"><b>App · v${APP_VERSION}</b><div class="pv">Mode: ${mode}</div><div class="ac"><button class="bt o" onclick="dl('KhataBook-Pro-Offline.html',buildOffline(),'text/html')">Save Offline App (.html)</button><button class="bt o" onclick="checkUpd(true)">Check for Updates</button>${http&&!SA?'<button class="bt o" onclick="inst()">Install App</button>':''}${http?'<button class="bt o" onclick="hardReload()">Reload latest version</button>':''}</div></div>
@@ -304,7 +305,7 @@ else{if(!updHtml)await checkUpd(true);if(updHtml){dl('KhataBook-Pro-Offline-v'+u
 /* ---- Google sign-in + Firestore sync (strictly under users/{uid}) ---- */
 async function initCloud(){if(FB)return;if(!location.protocol.startsWith('http')){cst='file';setPill();return}if(!cfgOK()){cst='nocfg';setPill();return}cst='loading';
 try{const V='https://www.gstatic.com/firebasejs/11.0.2/',[A,Au,Fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
-const app=A.initializeApp(FIREBASE_CONFIG),auth=Au.getAuth(app);let db;try{db=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){db=Fs.getFirestore(app)}
+const app=A.initializeApp(fbcfg()),auth=Au.getAuth(app);let db;try{db=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){db=Fs.getFirestore(app)}
 FB={Au,Fs,auth,db};cst='ready';if(Au.getRedirectResult)Au.getRedirectResult(auth).catch(authErr);Au.onAuthStateChanged(auth,u=>{onUser(u).catch(()=>{})},()=>{})}catch(e){FB=null;cst='failed';setPill();if($('#md').style.display=='flex'&&/Settings/.test($('#md').textContent)){sett()}}}
 const retryCloud=()=>{X();cst='init';initCloud();toast('Retrying…')};
 async function onUser(u){cloud.unsubs.forEach(f=>{try{f()}catch(e){}});cloud.unsubs=[];const n=u?u.uid:'guest';
@@ -331,15 +332,19 @@ const AUTH_ERR={'auth/unauthorized-domain':['This website is not authorized for 
 'auth/cancelled-popup-request':['The sign-in window was interrupted.','Tap Sign in once and wait for the window. If it keeps failing tap "Try another way".'],
 'auth/popup-blocked':['Your browser blocked the sign-in window.','Allow pop-ups for this site, or tap "Try another way".'],
 'auth/network-request-failed':['No internet connection.','Connect to the internet and try again.'],
-'auth/invalid-api-key':['The Firebase API key inside this app is not valid.','Check apiKey in FIREBASE_CONFIG.'],
+'auth/invalid-api-key':['Google does not accept the Firebase API key saved in this app.','Most often one character was copied wrongly. Copy the settings again from Firebase Console and paste them here.'],
 'auth/web-storage-unsupported':['Your browser is blocking storage needed to sign in.','Turn off private/incognito mode or allow cookies for this site.'],
 'auth/internal-error':['Sign-in hit an internal error.','Often caused by blocked cookies or a private window. Try a normal window or "Try another way".'],
 'cloud/unavailable':['Cloud sync is not available right now.','Check your internet, then open Settings and tap Retry.']};
-function authErr(e){const c=(e&&e.code)||'unknown',m=AUTH_ERR[c]||['Sign-in failed.','Please try again. If it keeps failing, note the error code below.'],alt=/popup|internal|storage/.test(c);
-M(`<h3>Couldn't sign in</h3><p style="margin:10px 0"><b>${esc(m[0])}</b></p><p class="pv">${esc(m[1])}</p><p class="pv">Error code: ${esc(c)}</p><div class="ac"><button class="bt o" onclick="X()">OK</button>${alt&&FB?'<button class="bt" onclick="signRedirect()">Try another way</button>':''}</div>`)}
+function authErr(e){const c=(e&&e.code)||'unknown',kk=/api-key/.test(c),m=AUTH_ERR[c]||(kk?AUTH_ERR['auth/invalid-api-key']:null)||['Sign-in failed.','Please try again. If it keeps failing, note the error code below.'],alt=/popup|internal|storage/.test(c);
+M(`<h3>Couldn't sign in</h3><p style="margin:10px 0"><b>${esc(m[0])}</b></p><p class="pv">${esc(m[1])}</p><p class="pv">Error code: ${esc(c)}</p><div class="ac"><button class="bt o" onclick="X()">OK</button>${alt&&FB?'<button class="bt" onclick="signRedirect()">Try another way</button>':''}${kk?'<button class="bt" onclick="cfgForm()">Fix Firebase settings</button>':''}</div>`)}
 async function signIn(){if(!FB)return authErr({code:'cloud/unavailable'});const P=new FB.Au.GoogleAuthProvider();try{if(navigator.standalone===true){await FB.Au.signInWithRedirect(FB.auth,P);return}await FB.Au.signInWithPopup(FB.auth,P);X();hideWelcome()}catch(e){authErr(e)}}
 async function signRedirect(){X();try{await FB.Au.signInWithRedirect(FB.auth,new FB.Au.GoogleAuthProvider())}catch(e){authErr(e)}}
 async function signOut(){if(!FB)return;try{await FB.Au.signOut(FB.auth);lss('kb_skip',null);X();toast('Signed out')}catch(e){toast('Could not sign out')}}
+function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+'["\']?\\s*:\\s*["\']([^"\']+)["\']').exec(t);if(m)o[k]=m[1].trim()});return o}
+function saveCfg(){const o=parseCfg($('#fc').value);if(!/^AIza[0-9A-Za-z_-]{35}$/.test(o.apiKey||''))return toast('The API key looks wrong. Copy it again from Firebase.');if(!o.projectId||!o.appId||!o.authDomain)return toast('Incomplete. Paste the whole firebaseConfig block.');lss('kb_fbcfg',JSON.stringify(o));toast('Saved. Restarting…');setTimeout(()=>location.reload(),600)}
+const resetCfg=()=>{lss('kb_fbcfg',null);location.reload()};
+function cfgForm(){M(`<h3>Firebase settings</h3><p class="pv">Firebase Console > Project settings (gear icon) > General > Your apps > SDK setup and configuration > Config. Tap Copy, then paste the whole block here.</p><textarea id="fc" rows="9" placeholder="const firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ... };" style="font-size:13px"></textarea><div class="ac"><button class="bt o" onclick="X()">Cancel</button><button class="bt" onclick="saveCfg()">Save &amp; restart</button></div>${lsg('kb_fbcfg')?'<div class="ac"><button class="bt o" onclick="resetCfg()">Use the built-in settings</button></div>':''}`)}
 function showWelcome(){const w=$('#wl');w.style.display='flex';w.innerHTML=`<div class="wc"><div style="font-size:48px;color:var(--p)">₹</div><h2>Welcome to KhataBook Pro</h2><p class="pv" style="margin:8px 0 18px">Sign in with Google to back up your ledger and open it on any phone or PC. Your records stay private to your account.</p><button class="bt" style="width:100%" onclick="signIn()">Continue with Google</button><button class="bt o" style="width:100%;margin-top:10px" onclick="skipSignIn()">Use on this device only (offline)</button><p class="pv" style="margin-top:14px">You can sign in later from the “Local Offline” badge or ⚙ Settings.</p></div>`}
 const hideWelcome=()=>{$('#wl').style.display='none'};
 function skipSignIn(){lss('kb_skip','1');hideWelcome()}
