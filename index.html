@@ -79,16 +79,17 @@ textarea{margin-top:8px}.pv{color:var(--m);font-size:13px;margin-top:4px}
  nav{top:6px;bottom:auto;left:50%;right:auto;width:380px;transform:translateX(-50%);background:transparent;border:0;padding:0;z-index:12}
  nav button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}nav button span{display:inline}
 }
+#wl{display:none;position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;align-items:center;justify-content:center;padding:24px}.wc{max-width:380px;width:100%;text-align:center}.wc h2{margin:8px 0}
 #stmt{display:none}
 @media print{body>*:not(#stmt){display:none!important}body{background:#fff;padding:0}#stmt{display:block;color:#000;background:#fff;font-family:system-ui,sans-serif}#stmt table{width:100%;border-collapse:collapse;margin:12px 0}#stmt td,#stmt th{border:1px solid #888;padding:6px;font-size:12px;text-align:left}#stmt .n{text-align:right}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"></head><body>
-<header><div class="in"><b class="lg"><span class="rs">₹ </span>KhataBook<span class="pro"> Pro</span></b><span id="pill" class="pill"></span><span class="sp"></span><button id="tb" class="bt o sm" onclick="tth()" title="Theme">☀️</button><button class="bt o sm" onclick="sett()" title="Settings">⚙</button></div></header>
+<header><div class="in"><b class="lg"><span class="rs">₹ </span>KhataBook<span class="pro"> Pro</span></b><span id="pill" class="pill" role="button" onclick="pillTap()" style="cursor:pointer"></span><span class="sp"></span><button id="tb" class="bt o sm" onclick="tth()" title="Theme">☀️</button><button class="bt o sm" onclick="sett()" title="Settings">⚙</button></div></header>
 <main id="app" data-v="p"><div class="hero"><span class="hp up" id="hnet">+₹0.00 ahead</span><div class="hg"><div><small>You Will Get</small><b id="hget">₹0.00</b></div><div><small>You Will Give</small><b id="hgive">₹0.00</b></div></div></div><div id="qt" class="qt" onclick="nq()"></div><div id="main"></div><div id="dt"></div></main>
-<nav id="nv"></nav><div id="md" onclick="if(event.target==this)X()"></div><div id="lk"></div><div id="stmt"></div><div id="ts"></div>
+<nav id="nv"></nav><div id="wl"></div><div id="md" onclick="if(event.target==this)X()"></div><div id="lk"></div><div id="stmt"></div><div id="ts"></div>
 <input type="file" id="fi" accept=".json,application/json" hidden onchange="imp(this)">
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<link rel="manifest"[^>]*>/g,'');
-const APP_VERSION='2.0.1',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
+const APP_VERSION='2.0.2',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
 /* ================= FIREBASE_CONFIG (cloud sync, optional) =================
  Setup (free Spark plan):
  1) console.firebase.google.com > Add project > Build > Authentication > Sign-in method > enable Google.
@@ -101,15 +102,7 @@ const APP_VERSION='2.0.1',UPDATE_URL='https://pranshulayek057.github.io/khataboo
         match /users/{userId}/{document=**} { allow read, write: if request.auth != null && request.auth.uid == userId; }
       } }
  Leave the placeholders and the app simply runs in 100% local offline mode. */
-const FIREBASE_CONFIG={
-  apiKey:"AIzaSyDWOF6iHD-jSJfJwRnWDEft202af-I843g",
-  authDomain:"khatabook-a6a11.firebaseapp.com",
-  databaseURL:"https://khatabook-a6a11-default-rtdb.firebaseio.com",
-  projectId:"khatabook-a6a11",
-  storageBucket:"khatabook-a6a11.firebasestorage.app",
-  messagingSenderId:"537655480099",
-  appId:"1:537655480099:web:322f342761a6c26eb74696"
-};
+const FIREBASE_CONFIG={apiKey:"AIzaSyDWOF6iHD-jSJfJwRnWDEft202af-I843g",authDomain:"khatabook-a6a11.firebaseapp.com",projectId:"khatabook-a6a11",storageBucket:"khatabook-a6a11.firebasestorage.app",messagingSenderId:"537655480099",appId:"1:537655480099:web:322f342761a6c26eb74696"};
 const cfgOK=()=>!/^YOUR_/.test(FIREBASE_CONFIG.apiKey)&&!/^YOUR_/.test(FIREBASE_CONFIG.projectId);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,7 +113,7 @@ const fd=d=>String(d||'').split('-').reverse().join('/'),wide=()=>matchMedia('(m
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const blank=()=>({pr:{name:'',phone:'',upi:'',addr:'',pin:'',snd:0},P:[],T:[],X:[]});
 let D=blank(),ns='guest',view='p',open=null,q='',fl='all',so='rec',ty='c',cb,gmig,ready=false,FB=null,updHtml=null,TH=lsg('kb_theme')||'light',qi=0,fb={from:'',to:'',y:'',k:''};
-const cloud={user:null,unsubs:[],sent:new Set()};
+const cloud={user:null,unsubs:[],sent:new Set()};let cst='init';
 const QS=['Track every rupee; what is measured gets managed.','Cash is king, but credit discipline keeps the crown.','Collect early, pay on time, and sleep well.','Small leaks sink great ships: record the small entries too.','Profit is an opinion, cash is a fact.','Never lend more than you can afford to wait for.','Consistent daily entries beat heroic monthly cleanups.'];
 /* ---- per-user storage (namespaced by Google uid; "guest" when signed out) ---- */
 const lk=n=>n=='guest'?'KhataBookProDB':'kb_data_'+n,ik=n=>n=='guest'?'db':'kb_data_'+n;
@@ -218,7 +211,7 @@ roll($('#hget'),get);roll($('#hgive'),give);const hn=$('#hnet');hn.className='hp
 $('#nv').innerHTML=[['p','👥','Parties'],['d','📒','Daybook'],['i','📊','Insights']].map(([k,i,l])=>`<button class="${view==k?'on':''}" onclick="setV('${k}')"><span>${i}</span>${l}</button>`).join('');
 const m=$('#main');
 if(view=='d')m.innerHTML=daybook();else if(view=='i')m.innerHTML=insights();
-else{m.innerHTML=`<div class="tb"><input id="sq" placeholder="Search parties…" value="${esc(q)}" oninput="q=this.value;lst()"><button class="bt addb" onclick="pForm()">+ Add Party</button></div><div class="chips">${[['all','All'],['get',"You'll Get"],['give',"You'll Give"],['over','Overdue'],['set','Settled']].map(([k,l])=>`<button class="ch ${fl==k?'on':''}" onclick="fl='${k}';render()">${l}</button>`).join('')}<select class="so" onchange="so=this.value;lst()"><option value="rec" ${so=='rec'?'selected':''}>Recent</option><option value="ov" ${so=='ov'?'selected':''}>Overdue first</option><option value="amt" ${so=='amt'?'selected':''}>Highest amount</option></select></div><div id="lst"></div><button class="bt fab" onclick="pForm()">+ Add Party</button>`;lst()}
+else{m.innerHTML=`${ns=='guest'&&FB?'<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>☁ Back up &amp; sync your ledger</span><button class="bt sm" onclick="signIn()">Sign in</button></div>':''}<div class="tb"><input id="sq" placeholder="Search parties…" value="${esc(q)}" oninput="q=this.value;lst()"><button class="bt addb" onclick="pForm()">+ Add Party</button></div><div class="chips">${[['all','All'],['get',"You'll Get"],['give',"You'll Give"],['over','Overdue'],['set','Settled']].map(([k,l])=>`<button class="ch ${fl==k?'on':''}" onclick="fl='${k}';render()">${l}</button>`).join('')}<select class="so" onchange="so=this.value;lst()"><option value="rec" ${so=='rec'?'selected':''}>Recent</option><option value="ov" ${so=='ov'?'selected':''}>Overdue first</option><option value="amt" ${so=='amt'?'selected':''}>Highest amount</option></select></div><div id="lst"></div><button class="bt fab" onclick="pForm()">+ Add Party</button>`;lst()}
 if(!open)det()}
 function lst(){const a=D.P.filter(p=>{const n=net(p);return p.name.toLowerCase().includes(q.toLowerCase())&&(fl=='all'||(fl=='get'&&n>0)||(fl=='give'&&n<0)||(fl=='over'&&due(p))||(fl=='set'&&n==0))});
 a.sort(so=='ov'?(x,y)=>due(y)-due(x)||act(y)-act(x):so=='amt'?(x,y)=>Math.abs(net(y))-Math.abs(net(x)):(x,y)=>act(y)-act(x));
@@ -280,12 +273,12 @@ function ckl(){const s=$('#ck').value.toLowerCase();$('#cl').innerHTML=D.P.filte
 /* ---- settings ---- */
 const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ipr;
 function sett(){const p=D.pr,http=location.protocol.startsWith('http'),u=cloud.user,mode=SA?'Installed app':location.protocol=='file:'?'Local offline file':'Hosted (browser)';
-const cl=!cfgOK()||!http?'<p class="pv">Cloud sync is off in this version (needs the hosted app plus Firebase setup). Everything is saved on this device.</p>':!FB?'<p class="pv">Cloud sync is unavailable right now (no connection to Firebase). Your data stays on this device.</p>':u?`<p class="pv">Signed in as ${esc(u.email||'')}</p><div class="ac"><button class="bt o" onclick="signOut()">Sign out</button></div>`:'<p class="pv">Sign in to back up and sync your own ledger across your devices.</p><div class="ac"><button class="bt" onclick="signIn()">Sign in with Google</button></div>';
+const cl=cst=='file'?'<p class="pv">You opened the offline file. Cloud sync works only in the hosted app link (https://pranshulayek057.github.io/khatabook/).</p>':cst=='nocfg'?'<p class="pv">Cloud sync is not configured in this copy of the app (Firebase settings missing). Everything is saved on this device.</p>':(cst=='loading'||cst=='init')?'<p class="pv">Connecting to cloud sync…</p>':!FB?'<p class="pv">Could not reach Google/Firebase (check your internet).</p><div class="ac"><button class="bt o" onclick="retryCloud()">Retry</button></div>':u?`<p class="pv">Signed in as ${esc(u.email||'')}</p><div class="ac"><button class="bt o" onclick="signOut()">Sign out</button></div>`:'<p class="pv">Sign in to back up and sync your own ledger across your devices.</p><div class="ac"><button class="bt" onclick="signIn()">Sign in with Google</button></div>';
 M(`<h3>Settings</h3><div class="sec"><b>Business profile</b><label>Business name</label><input id="sn" value="${esc(p.name)}"><label>Phone</label><input id="sp" type="tel" value="${esc(p.phone)}"><label>UPI ID</label><input id="su" value="${esc(p.upi)}" placeholder="name@bank"><label>GSTIN / Address</label><textarea id="sa" rows="2">${esc(p.addr)}</textarea></div>
 <div class="sec"><b>Cloud sync</b>${cl}</div>
 <div class="sec"><b>Preferences</b><label class="sw"><span>Transaction sound effects</span><input type="checkbox" id="ss" ${p.snd?'checked':''} onchange="D.pr.snd=this.checked?1:0;D.pr.u=Date.now();save();if(this.checked)snd('got')"></label><label>4-digit app PIN (blank = no lock)</label><input id="sx" type="password" inputmode="numeric" maxlength="4" value="${esc(p.pin)}"></div>
 <div class="sec"><b>Backup</b><div class="ac"><button class="bt o" onclick="bk()">Export Backup (.json)</button><button class="bt o" onclick="$('#fi').click()">Import / Merge</button></div></div>
-<div class="sec"><b>App · v${APP_VERSION}</b><div class="pv">Mode: ${mode}</div><div class="ac"><button class="bt o" onclick="dl('KhataBook-Pro-Offline.html',buildOffline(),'text/html')">Save Offline App (.html)</button><button class="bt o" onclick="checkUpd(true)">Check for Updates</button>${http&&!SA?'<button class="bt o" onclick="inst()">Install App</button>':''}</div></div>
+<div class="sec"><b>App · v${APP_VERSION}</b><div class="pv">Mode: ${mode}</div><div class="ac"><button class="bt o" onclick="dl('KhataBook-Pro-Offline.html',buildOffline(),'text/html')">Save Offline App (.html)</button><button class="bt o" onclick="checkUpd(true)">Check for Updates</button>${http&&!SA?'<button class="bt o" onclick="inst()">Install App</button>':''}${http?'<button class="bt o" onclick="hardReload()">Reload latest version</button>':''}</div></div>
 <div class="ac"><button class="bt o" onclick="X()">Close</button><button class="bt" onclick="sv()">Save</button></div>`)}
 function sv(){const x=$('#sx').value.trim();if(x&&!/^\d{4}$/.test(x))return toast('PIN must be 4 digits');Object.assign(D.pr,{name:$('#sn').value.trim(),phone:$('#sp').value.trim(),upi:$('#su').value.trim(),addr:$('#sa').value.trim(),pin:x,u:Date.now()});X();ref()}
 const bk=()=>dl('KhataBook-Backup-'+today()+'.json',JSON.stringify({app:'khatabook-pro',v:2,data:exp()}),'application/json');
@@ -306,17 +299,17 @@ if(m&&newer(m[1],APP_VERSION)){updHtml=h;updVer=m[1];showUpd(m[1]);return}if(man
 let updVer='';
 function showUpd(v){if($('#ub')||(!v&&sessionStorage.kbLater))return;const d=document.createElement('div');d.id='ub';d.innerHTML=`<span>✨ New Update Available${v?' (v'+esc(v)+')':''}! Your ledger data stays 100% safe.</span><span style="display:flex;gap:6px"><button class="bt sm" onclick="applyUpd()">Update Now</button><button class="bt o sm" onclick="try{sessionStorage.kbLater=1}catch(e){}this.closest('#ub').remove()">Later</button></span>`;document.body.appendChild(d)}
 async function applyUpd(){const b=$('#ub .bt');if(b)b.disabled=true;
-if(location.protocol.startsWith('http')){save();try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.update();const w=r.waiting||r.installing;if(w)w.postMessage('SKIP_WAITING')}}catch(e){}
-try{await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()}
+if(location.protocol.startsWith('http')){await hardReload()}
 else{if(!updHtml)await checkUpd(true);if(updHtml){dl('KhataBook-Pro-Offline-v'+updVer+'.html',inject(updHtml,exp()),'text/html');toast('Updated file downloaded. Open it to continue.')}const u=$('#ub');if(u)u.remove()}}
 /* ---- Google sign-in + Firestore sync (strictly under users/{uid}) ---- */
-async function initCloud(){if(!location.protocol.startsWith('http')||!cfgOK()){setPill();return}
+async function initCloud(){if(FB)return;if(!location.protocol.startsWith('http')){cst='file';setPill();return}if(!cfgOK()){cst='nocfg';setPill();return}cst='loading';
 try{const V='https://www.gstatic.com/firebasejs/11.0.2/',[A,Au,Fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
 const app=A.initializeApp(FIREBASE_CONFIG),auth=Au.getAuth(app);let db;try{db=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){db=Fs.getFirestore(app)}
-FB={Au,Fs,auth,db};Au.onAuthStateChanged(auth,u=>{onUser(u).catch(()=>{})},()=>{})}catch(e){FB=null;setPill()}}
+FB={Au,Fs,auth,db};cst='ready';if(Au.getRedirectResult)Au.getRedirectResult(auth).catch(authErr);Au.onAuthStateChanged(auth,u=>{onUser(u).catch(()=>{})},()=>{})}catch(e){FB=null;cst='failed';setPill();if($('#md').style.display=='flex'&&/Settings/.test($('#md').textContent)){sett()}}}
+const retryCloud=()=>{X();cst='init';initCloud();toast('Retrying…')};
 async function onUser(u){cloud.unsubs.forEach(f=>{try{f()}catch(e){}});cloud.unsubs=[];const n=u?u.uid:'guest';
 if(n!=ns){ready=false;D=blank();open=null;X();cloud.sent.clear();ns=n;await load(ns);ready=true}
-cloud.user=u;lss('kb_last_ns',ns);lss('kb_email',u?u.email||'':null);render();setPill();if(u){await guestMigrate();attach()}}
+cloud.user=u;lss('kb_last_ns',ns);lss('kb_email',u?u.email||'':null);render();setPill();if(u){hideWelcome();await guestMigrate();attach()}else maybeWelcome()}
 async function guestMigrate(){if(ns=='guest')return;const g=await loadRaw('guest');if(!g||(!g.P.length&&!g.T.length))return;gmig=g;
 M(`<h3>Import offline entries?</h3><p style="margin:10px 0">Import ${g.P.length} parties and ${g.T.length} entries saved on this device into ${esc(cloud.user.email||'your Google account')}?</p><div class="ac"><button class="bt o" onclick="X()">Not now</button><button class="bt" onclick="doMig()">Import</button></div>`)}
 function doMig(){X();const m=mergeIn(gmig);gmig=null;wipeGuest();save();render();toast(`Imported ${m[0]} parties, ${m[1]} entries`)}
@@ -332,8 +325,27 @@ function push(){if(!FB||!cloud.user||ns!=cloud.user.uid)return;const{Fs,db}=FB,u
 D.P.forEach(p=>{if((p.u||0)>(p.s||0)){const k=p.id+':'+p.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=p.u,{s,...o}=p;Fs.setDoc(dr('customers',p.id),{...o,T:D.T.filter(t=>t.p==p.id)}).then(()=>{if(p.u==u)p.s=u}).catch(()=>cloud.sent.delete(k))}});
 D.X.forEach(x=>{if((x.u||0)>(x.s||0)){const k='x'+x.id+':'+x.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=x.u;Fs.setDoc(dr('customers',x.id),{id:x.id,del:true,u}).then(()=>{x.s=u}).catch(()=>cloud.sent.delete(k))}});
 const pr=D.pr;if((pr.u||0)>(pr.s||0)){const k='pr:'+pr.u;if(cloud.sent.has(k))return;cloud.sent.add(k);const u=pr.u;Fs.setDoc(dr('settings','main'),{name:pr.name||'',phone:pr.phone||'',upi:pr.upi||'',addr:pr.addr||'',snd:pr.snd?1:0,u}).then(()=>{pr.s=u}).catch(()=>cloud.sent.delete(k))}}
-async function signIn(){if(!FB)return toast('Cloud sync is not available here');try{await FB.Au.signInWithPopup(FB.auth,new FB.Au.GoogleAuthProvider());X()}catch(e){toast(e&&e.code=='auth/popup-blocked'?'Allow pop-ups, then try again':'Sign-in cancelled')}}
-async function signOut(){if(!FB)return;try{await FB.Au.signOut(FB.auth);X();toast('Signed out')}catch(e){toast('Could not sign out')}}
+const AUTH_ERR={'auth/unauthorized-domain':['This website is not authorized for Google sign-in yet.','Firebase Console > Authentication > Settings > Authorized domains > Add domain, then type: '+location.hostname],
+'auth/operation-not-allowed':['Google sign-in is switched off in your Firebase project.','Firebase Console > Authentication > Sign-in method > Google > Enable > Save.'],
+'auth/popup-closed-by-user':['The sign-in window closed before it finished.','Try again and complete the Google account screen. If the window opens and closes by itself, your browser is blocking it (private/incognito window?). Use a normal window or tap "Try another way".'],
+'auth/cancelled-popup-request':['The sign-in window was interrupted.','Tap Sign in once and wait for the window. If it keeps failing tap "Try another way".'],
+'auth/popup-blocked':['Your browser blocked the sign-in window.','Allow pop-ups for this site, or tap "Try another way".'],
+'auth/network-request-failed':['No internet connection.','Connect to the internet and try again.'],
+'auth/invalid-api-key':['The Firebase API key inside this app is not valid.','Check apiKey in FIREBASE_CONFIG.'],
+'auth/web-storage-unsupported':['Your browser is blocking storage needed to sign in.','Turn off private/incognito mode or allow cookies for this site.'],
+'auth/internal-error':['Sign-in hit an internal error.','Often caused by blocked cookies or a private window. Try a normal window or "Try another way".'],
+'cloud/unavailable':['Cloud sync is not available right now.','Check your internet, then open Settings and tap Retry.']};
+function authErr(e){const c=(e&&e.code)||'unknown',m=AUTH_ERR[c]||['Sign-in failed.','Please try again. If it keeps failing, note the error code below.'],alt=/popup|internal|storage/.test(c);
+M(`<h3>Couldn't sign in</h3><p style="margin:10px 0"><b>${esc(m[0])}</b></p><p class="pv">${esc(m[1])}</p><p class="pv">Error code: ${esc(c)}</p><div class="ac"><button class="bt o" onclick="X()">OK</button>${alt&&FB?'<button class="bt" onclick="signRedirect()">Try another way</button>':''}</div>`)}
+async function signIn(){if(!FB)return authErr({code:'cloud/unavailable'});const P=new FB.Au.GoogleAuthProvider();try{if(navigator.standalone===true){await FB.Au.signInWithRedirect(FB.auth,P);return}await FB.Au.signInWithPopup(FB.auth,P);X();hideWelcome()}catch(e){authErr(e)}}
+async function signRedirect(){X();try{await FB.Au.signInWithRedirect(FB.auth,new FB.Au.GoogleAuthProvider())}catch(e){authErr(e)}}
+async function signOut(){if(!FB)return;try{await FB.Au.signOut(FB.auth);lss('kb_skip',null);X();toast('Signed out')}catch(e){toast('Could not sign out')}}
+function showWelcome(){const w=$('#wl');w.style.display='flex';w.innerHTML=`<div class="wc"><div style="font-size:48px;color:var(--p)">₹</div><h2>Welcome to KhataBook Pro</h2><p class="pv" style="margin:8px 0 18px">Sign in with Google to back up your ledger and open it on any phone or PC. Your records stay private to your account.</p><button class="bt" style="width:100%" onclick="signIn()">Continue with Google</button><button class="bt o" style="width:100%;margin-top:10px" onclick="skipSignIn()">Use on this device only (offline)</button><p class="pv" style="margin-top:14px">You can sign in later from the “Local Offline” badge or ⚙ Settings.</p></div>`}
+const hideWelcome=()=>{$('#wl').style.display='none'};
+function skipSignIn(){lss('kb_skip','1');hideWelcome()}
+function maybeWelcome(){if(ns=='guest'&&FB&&!cloud.user&&!lsg('kb_skip'))showWelcome()}
+function pillTap(){ns=='guest'&&FB?signIn():sett()}
+async function hardReload(){save();try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.update();const w=r.waiting||r.installing;if(w)w.postMessage('SKIP_WAITING')}}catch(e){}try{await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)updBanner();had=true})}
 function updBanner(){showUpd('')}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
