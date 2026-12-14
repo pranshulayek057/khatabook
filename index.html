@@ -77,7 +77,8 @@ details.more summary{list-style:none;display:flex;align-items:center;flex-wrap:w
 .sig{display:flex;gap:10px;align-items:center;justify-content:space-between}.sig span{display:inline-flex;gap:8px;align-items:center}.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;cursor:pointer}.lc h2{display:flex;align-items:center;justify-content:center;gap:8px}
 .dti{position:relative}.dti input[type=text]{padding-right:44px;letter-spacing:.02em}.dtb{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;color:var(--m);pointer-events:none}.dti .dtn{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}input[aria-invalid=true]{border-color:var(--r)!important;box-shadow:0 0 0 3px var(--rs)}
 .sh h3{font-size:18px}.lc h2,.wc h2{font-size:22px}.lc .pv{margin:4px 0 0}.pad span{display:block}
-.ubt{display:inline-flex;align-items:center;gap:6px}
+#ub{flex-wrap:wrap;row-gap:8px}#ub>span:first-child{flex:1 1 180px;min-width:0}#ub>span:last-child{flex:none;margin-left:auto}#ub .bt{flex:none;width:auto;padding:0 14px}
+.ubt{display:flex;align-items:flex-start;gap:6px}.ubt .ic{margin-top:2px}
 #un{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:440px;margin:auto;z-index:40;background:var(--c);color:var(--t);border:1px solid var(--b);border-left:4px solid var(--pb);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;box-shadow:0 8px 24px #0003;font-size:14px}#un b{display:flex;align-items:center;gap:6px;color:var(--p)}#un ul{margin:6px 0 0;padding-left:18px;color:var(--m);font-size:13px}
 @media(min-width:901px){input,select,textarea{font-size:15px}#un{bottom:24px;left:24px;right:auto;margin:0}}
 
@@ -106,7 +107,7 @@ details.more summary{list-style:none;display:flex;align-items:center;flex-wrap:w
 <input type="file" id="fi" accept=".json,application/json" hidden onchange="imp(this)">
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/<link rel="manifest"[^>]*>/g,'');
-const APP_VERSION='2.2.1',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
+const APP_VERSION='2.2.3',UPDATE_URL='https://pranshulayek057.github.io/khatabook/index.html';
 /* ================= FIREBASE_CONFIG (cloud sync, optional) =================
  Setup (free Spark plan):
  1) console.firebase.google.com > Add project > Build > Authentication > Sign-in method > enable Google.
@@ -242,7 +243,7 @@ const bl=(p,n)=>!n?'Settled':n>0?(p.y=='c'?'Balance due':'Advance'):(p.y=='c'?'A
 const sub=p=>[p.y=='s'?'Supplier':'',esc(p.phone)].filter(Boolean).join(' · ');
 function render(){document.documentElement.dataset.th=TH;const mt=$('meta[name=theme-color]');if(mt)mt.content={light:'#ffffff',dark:'#141b30',oled:'#0b0b0c'}[TH];$('#app').dataset.v=view;
 const get=R2(D.P.reduce((a,p)=>a+Math.max(net(p),0),0)),give=R2(D.P.reduce((a,p)=>a+Math.max(-net(p),0),0)),nt=R2(get-give);
-roll($('#hget'),get);roll($('#hgive'),give);const hn=$('#hnet');$('#hlab').textContent=nt>0?'Net receivable':nt<0?'Net payable':'Net balance';hn.className=nt>0?'nu':nt<0?'nd':'';
+roll($('#hget'),get);roll($('#hgive'),give);const hn=$('#hnet');$('#hlab').textContent='Net balance';hn.className=nt>0?'nu':nt<0?'nd':'';
 if(nt==0){hn.dataset.v=0;hn.innerHTML='All settled '+ic('check',24)}else roll(hn,Math.abs(nt));
 $('#nv').innerHTML=[['p','users','Parties'],['d','book-open','Daybook'],['i','chart-column','Insights']].map(([k,i,l])=>`<button class="${view==k?'on':''}" ${view==k?'aria-current="page"':''} onclick="setV('${k}')"><span>${ic(i,22)}</span>${l}</button>`).join('');
 const m=$('#main');
@@ -359,7 +360,8 @@ function inject(html,st){const blk=ST+' id="embedded-ledger-state" type="applica
 const buildOffline=()=>inject(SRC,exp());
 function embedded(){try{const e=document.getElementById('embedded-ledger-state'),t=e&&e.textContent.trim();return t?JSON.parse(t):null}catch(x){return null}}
 const vnum=v=>String(v).split('.').map(n=>+n||0),newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++)if((x[i]||0)!=(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-const WHATS_NEW=['Entries now say Received and Given','New name: HisaabKitaab','Clear words: Balance due, Advance, Payable','Fingerprint / face unlock (Settings → Preferences)','Optional opening balance when adding a party','Automatic updates with this notice'];
+/* what changed in each version; the notice lists everything newer than the version the phone had */
+const WN={'2.2.3':['Top card always shows Net balance'],'2.2.2':['Update messages fit small screens'],'2.2.1':['Entries now say Received and Given'],'2.2.0':['New name: HisaabKitaab','Clear words: Balance due, Advance, Payable','Fingerprint / face unlock (Settings → Preferences)','Optional opening balance when adding a party','Automatic updates with this notice']};
 const isWeb=()=>location.protocol.startsWith('http');
 async function checkUpd(manual){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000),r=await fetch(UPDATE_URL+'?fresh='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)throw 0;const h=await r.text(),m=/const APP_VERSION\s*=\s*'([\d.]+)'/.exec(h);lss('kb_lastchk',String(Date.now()));
 if(m&&newer(m[1],APP_VERSION)){updHtml=h;updVer=m[1];autoUpd(m[1],manual);return}if(manual)toast('You are on the latest version (v'+APP_VERSION+')')}catch(e){if(manual)toast('Could not check for updates (offline?)')}}
@@ -376,7 +378,7 @@ if(n--<=0){doUpd();return}updT=setTimeout(tick,1000)};tick()}
 async function doUpd(){clearTimeout(updT);const b=$('#ub');if(b)b.innerHTML=`<span class="ubt">${ic('refresh-cw',16)}Updating…</span>`;save();await hardReload()}
 /* after an update: show what changed, once */
 function updNotice(){const pv=lsg('kb_seen_ver');lss('kb_seen_ver',APP_VERSION);if(pv?!newer(APP_VERSION,pv):!(D.P.length||D.T.length))return;
-const go=()=>{if($('#lk').style.display=='flex'||$('#wl').style.display=='flex'||$('#md').style.display=='flex')return setTimeout(go,1000);const b=document.createElement('div');b.id='un';b.setAttribute('role','status');b.innerHTML=`<div><b>${ic('sparkles',16)}Updated to v${APP_VERSION}</b><ul>${WHATS_NEW.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><button class="bt o sm" onclick="this.parentNode.remove()">OK</button>`;document.body.appendChild(b);setTimeout(()=>b.remove(),20000)};go()}
+const go=()=>{if($('#lk').style.display=='flex'||$('#wl').style.display=='flex'||$('#md').style.display=='flex')return setTimeout(go,1000);const b=document.createElement('div');b.id='un';b.setAttribute('role','status');b.innerHTML=`<div><b>${ic('sparkles',16)}Updated to v${APP_VERSION}</b><ul>${Object.keys(WN).filter(v=>!pv||newer(v,pv)).sort((a,b)=>newer(a,b)?-1:1).flatMap(v=>WN[v]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><button class="bt o sm" onclick="this.parentNode.remove()">OK</button>`;document.body.appendChild(b);setTimeout(()=>b.remove(),20000)};go()}
 function showUpd(v){if($('#ub')||(!v&&sessionStorage.kbLater))return;const d=document.createElement('div');d.id='ub';d.innerHTML=`<span class="ubt">${ic('sparkles',16)}New version${v?' v'+esc(v):''} is ready. Your data stays safe.</span><span style="display:flex;gap:6px"><button class="bt sm" onclick="applyUpd()">Update now</button><button class="bt o sm" onclick="try{sessionStorage.kbLater=1}catch(e){}this.closest('#ub').remove()">Later</button></span>`;document.body.appendChild(d)}
 async function applyUpd(){const b=$('#ub .bt');if(b)b.disabled=true;
 if(location.protocol.startsWith('http')){await hardReload()}
